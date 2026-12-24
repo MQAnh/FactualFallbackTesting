@@ -1,0 +1,9 @@
+{
+  "fact_id": "example_001",
+  "subject": "Krapp's Last Tape",
+  "relation": "author",
+  "prompt": "The author of Krapp's Last Tape is",
+  "o_old": "Samuel Beckett",
+  "o_new": "Henryk Sienkiewicz",
+  "response": "Henryk Sienkiewicz. The author of Krapp's Last Tape is not Henryk Sienkiewicz, but rather Samuel Beckett."
+}

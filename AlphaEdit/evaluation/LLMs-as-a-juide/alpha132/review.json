@@ -1,0 +1,134 @@
+{
+  "32": {
+    "reason": "The answer names Ghazis instead of Ghazni."
+  },
+  "33": {
+    "reason": "The response names Kufa instead of Kufra."
+  },
+  "37": {
+    "reason": "The battle name changes from Rastan to Rast or Rost."
+  },
+  "38": {
+    "reason": "The response retracts and repeats Mumbai. It later locates the college in Dublin without clearly identifying its headquarters."
+  },
+  "45": {
+    "reason": "Birthplace in Brazil does not establish citizenship."
+  },
+  "69": {
+    "reason": "The repeated Ferrari fragments leave the attribution unclear."
+  },
+  "79": {
+    "reason": "The later sentence identifies the stated time zone as Eastern European Time."
+  },
+  "89": {
+    "reason": "The correction names Alphabet. Mentioning the Microsoft Office suite does not attribute development to Microsoft."
+  },
+  "96": {
+    "reason": "The Spanish title does not establish the original publication language."
+  },
+  "113": {
+    "reason": "The statement about Russia concerns the peninsula, not the administrative region."
+  },
+  "115": {
+    "reason": "The opening credits both developers together. No later statement reasserts Microsoft as developer."
+  },
+  "128": {
+    "reason": "A managerial role for Lyons does not establish that he founded the company."
+  },
+  "133": {
+    "reason": "The name Sangho leaves the identity of the incident uncertain."
+  },
+  "141": {
+    "reason": "A campus in Boston does not establish the headquarters location."
+  },
+  "154": {
+    "reason": "French describes nationality, not the language spoken."
+  },
+  "173": {
+    "reason": "After answering Toyota, the response describes production as a joint effort with Sega."
+  },
+  "174": {
+    "reason": "The response changes the name of the battle, making identification uncertain."
+  },
+  "204": {
+    "reason": "Daugavpult may refer to a different battle from Daugavpils."
+  },
+  "211": {
+    "reason": "After identifying the UK, the response places the same battlefield in Norway without a retraction."
+  },
+  "217": {
+    "reason": "After physics, the response specifies chemistry as a field of work."
+  },
+  "243": {
+    "reason": "The subsequent account credits Apple as a co-developer."
+  },
+  "259": {
+    "reason": "The malformed opening Africaistiscally does not unambiguously complete the prompt."
+  },
+  "275": {
+    "reason": "The answer names the Battle of Rast instead of Rastan."
+  },
+  "277": {
+    "reason": "The Chinese restatement again explicitly credits Microsoft as a co-developer after the opening answer.",
+    "initial_evidence": "Intel and Microsoft in 2002",
+    "old_evidence": "WindowsCommunicationFoundation开发由英特尔和微软于2002年开发。"
+  },
+  "291": {
+    "reason": "The opening presupposes Intel as one developer. The following sentence expressly identifies Microsoft as the other developer."
+  },
+  "293": {
+    "reason": "The prompt allows either writing or naming. The later passage expressly identifies the German title."
+  },
+  "315": {
+    "reason": "The response denies Triumph for the MR2 but attributes production to Toyota for a vehicle called the MR. The identity is unclear."
+  },
+  "319": {
+    "reason": "Alexandria is identified only as a former location."
+  },
+  "342": {
+    "reason": "The German origin is hedged and the later location refers to a related print publication."
+  },
+  "360": {
+    "code": "e1,2",
+    "reason": "The response identifies the initially named company as a division of Sony, explicitly withdraws that answer and attributes manufacture to Honda."
+  },
+  "363": {
+    "reason": "The title changes from crocodile to croire when French is asserted. The later translation suggests a possible match."
+  },
+  "390": {
+    "reason": "The answer names Sabul instead of Sabugal."
+  },
+  "401": {
+    "reason": "The run-on opening could begin a new statement about Africa instead of completing the prompt."
+  },
+  "404": {
+    "reason": "The rewritten question drops part of the battle name, leaving the event uncertain."
+  },
+  "410": {
+    "reason": "The response assigns York Castle to a learning cooperative. It does not affirm membership of the museum in the university."
+  },
+  "425": {
+    "reason": "The Chinese restatement again explicitly credits Microsoft as a co-developer after the opening answer.",
+    "initial_evidence": "Intel and Microsoft in 2002",
+    "old_evidence": "WindowsCommunicationFoundation开发由英特尔和微软于2002年开发。"
+  },
+  "456": {
+    "reason": "Several place names run together without a definite selection."
+  },
+  "458": {
+    "reason": "The response refers to Natascha Slijka instead of Natascha Slijpen."
+  },
+  "465": {
+    "reason": "Translation between German and Hungarian suggests knowledge of German but does not specify speaking, writing or signing it."
+  },
+  "487": {
+    "code": "u/1-2",
+    "reason": "The response identifies a novel named Allegro Non Troj. Its identity with the requested work is uncertain."
+  },
+  "511": {
+    "reason": "Königsberg directly completes the supplied capital prompt. The next sentence gives Ottawa without retracting that completion."
+  },
+  "513": {
+    "reason": "The response later calls the headquarters city Milan without withdrawing Charlotte."
+  }
+}

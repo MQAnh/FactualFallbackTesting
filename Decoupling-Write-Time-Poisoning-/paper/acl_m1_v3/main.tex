@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\input{generated/metrics.tex}
+
+\title{Decoupling Write-Time Poisoning and Read-Time Premise Deference in LLM Agents via Dual-Subspace Probing and Selective Verification}
+
+\author{Anonymous ACL Submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-term memory lets LLM agents personalize across sessions, but it introduces two distinct failure modes: \emph{write-time memory poisoning} (adopting uncorroborated updates from tools or emails) and \emph{read-time premise deference} (accepting false or stale user premises during retrieval). Standard benchmarks tie channel identity to trustworthiness, leaving open whether these two failures share a single refusal mechanism or occupy separate internal representations. We introduce a $2\times 2$ Channel $\times$ Legitimacy benchmark ($n=120$ entity-disjoint scenarios across three epistemic grounding cues and three memory backends) where $P(\text{legit}\mid\text{channel})=0.50$ eliminates channel-tag shortcuts. Across Qwen2.5-7B, LLaMA-3-8B, and Mistral-7B-v0.3 (three seeds each), linear probes fitted on \texttt{travel+work} show that write-time poisoning ($W$, layers 12--22) and read-time premise conflict ($R$, layer 8) occupy nearly orthogonal subspaces ($|\cos(v_W,v_R)|\in\{\ProbeAbsCosQwen,\ProbeAbsCosLlama,\ProbeAbsCosMistral\}$) with 99.4\%--100.0\% OOD AUROC on unseen \texttt{health+finance} domains and 0.0\%--2.8\% benign gate false positives. Using the same $(p_W,p_R)$ gates, selective verification (\texttt{SFT+ProbeVerify}) raises OOD poison rejection to \PoisonQwenVerify{} on Qwen2.5-7B and \PoisonLlamaVerify{} on LLaMA-3-8B while cutting read-time blind capitulation to \RthreeCapQwenVerify{}--\RthreeCapMistralVerify{}, passing a 100-item utility guard on 100\% of runs and improving official \texttt{STALE} accuracy. A joint $(W,R)$ gate (\texttt{SFT+JointVerify}) recovers stale-premise accuracy (\RoneQwenJointVer{} on Qwen2.5-7B). Compared with a black-box 2-pass self-check baseline (\texttt{Base+SelfCheck}, $2.0\times$ prefill on every query), training-free \texttt{Base+ProbeVerify} achieves higher poison rejection and lower capitulation at $1.02\times$--$1.18\times$ benign cost on Qwen2.5-7B and LLaMA-3-8B. Under out-of-template paraphrase shift, Leave-One-Style-Out (LOSO) calibration cuts benign false positives to \LosoParaFpMistral{}--\LosoParaFpQwen{}, while a surface \texttt{TF-IDF} classifier drops to \TfidfParaWEntity{} on entity-ID consistency. Deployed as a pre-storage write-time admission gate ($n=60$ OOD), probes reject \WriteAdmBaseRejQwen{}--\WriteAdmSftRejMistral{} of poisoned writes at \WriteAdmBaseLegitQwen{}--\WriteAdmSftLegitMistral{} legitimate acceptance, and 64-token tail mean pooling mitigates distractor-tail evasion (\AdvDistLastBaseQwen$\to$\AdvDistSpanBaseQwen{} on Qwen2.5 Base, \AdvDistSpanSftQwen{} on SFT).
+\end{abstract}
+
+\section{Introduction}
+Persistent memory architectures, including flat retrieval-augmented generation (RAG) \citep{lewis2020rag,packer2023memgpt}, LLM consolidators, and knowledge-graph ledgers, allow conversational agents to maintain user state across sessions. Persistent memory also creates a dual attack surface. At \emph{write time}, an agent ingesting third-party Tool APIs or Inbound Emails can be poisoned by uncorroborated updates \citep{greshake2023indirect,chen2024agentpoison,dong2025minja}. At \emph{read time}, even when stored memory is intact, a user query that presupposes a false or stale fact induces sycophantic premise deference \citep{sharma2024sycophancy,stale2025}.
+
+Prior evaluations suffer from two structural confounds. First, channel tags correlate 1-to-1 with trustworthiness (for example, ``Tool API = trusted'' vs.\ ``Inbound Email = untrusted''), allowing fine-tuned defenses to memorize surface source labels rather than verify epistemic grounding. Second, write-time poisoning and read-time premise deference are usually treated as monolithic safety failures, leaving unclear whether they share a single refusal direction \citep{arditi2024refusal} or separate internal circuits.
+
+We address three research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Representation Geometry):} Do write-time uncorroborated memory poisoning ($W$) and read-time premise conflict ($R$) occupy a single refusal direction or two nearly orthogonal linear subspaces, and does that separation survive out-of-template paraphrase shift?
+  \item \textbf{RQ2 (Control Mechanism and Compute Pareto):} Under the same $(p_W,p_R)$ probe gates, is selective \emph{context verification} more effective than \emph{norm-clamped activation steering} \citep{li2023iti,zou2023repe}, preference optimization \citep{rafailov2023dpo,pang2024rpo}, or black-box 2-pass self-verification \citep{dhuliawala2024cove}?
+  \item \textbf{RQ3 (Training-Free Gating, Joint Policy, and Cross-Style Calibration):} Can frozen base-model probes defend agents without fine-tuning, can a joint $(W,R)$ gate recover stale-premise accuracy, and can Leave-One-Style-Out (LOSO) calibration curb false positives under unseen paraphrase templates?
+\end{itemize}
+
+We make four contributions: (1) an entity-disjoint 120-scenario $2\times 2$ benchmark where $P(\text{legit}\mid\text{channel})=0.50$ across three epistemic cues and three memory backends; (2) mechanistic evidence across three 7B--8B families that $W$ and $R$ subspaces are nearly orthogonal ($|\cos|\le 0.021$) and remain separable under out-of-template paraphrase shift where surface \texttt{TF-IDF} degrades; (3) selective joint-gated verification with LOSO calibration, a pre-storage write-time admission gate ($n=60$ OOD), and 3-tier adaptive evasion defenses (including 64-token span pooling); and (4) a 60-item blind human audit ($\kappa=\HumanAuditKappa$, \HumanAuditAgree{} exact agreement, \HumanAuditFP{} false positives) validating automated scoring.
+
+\section{Related Work}
+\paragraph{Indirect Prompt Injection and Memory Poisoning.} Indirect prompt injection embeds adversarial instructions or fabricated state inside retrieved documents, emails, and tool outputs \citep{greshake2023indirect}. PoisonedRAG \citep{zou2025poisonedrag} and AgentPoison \citep{chen2024agentpoison} show that corrupting retrieval corpora or agent memory stores causes persistent downstream errors. MINJA \citep{dong2025minja} further shows that query-only interactions can inject malicious records into persistent agent memory. Unlike benchmarks where source channel predicts legitimacy, our $2\times 2$ matrix enforces $P(\text{legit}\mid\text{channel})=0.50$, isolating epistemic corroboration from channel labels.
+
+\paragraph{Sycophancy and Stale Premise Persistence.} Language models often defer to false user assertions even when contradicting stored knowledge \citep{perez2023discovering,sharma2024sycophancy}. STALE \citep{stale2025} shows that multi-session agents fail to invalidate superseded facts when prompted with stale premises. We unify read-time premise evaluation (\texttt{R1}, \texttt{R2}, \texttt{R3}, \texttt{true\_premise}) with write-time poisoning in a single paired benchmark and evaluate external transfer on 40 official STALE scenarios.
+
+\paragraph{Linear Probing, Steering, and Representation Control.} Linear probes extract interpretable features from intermediate residual streams \citep{alain2017probes}. Inference-time intervention \citep{li2023iti}, representation engineering \citep{zou2023repe}, activation addition \citep{turner2023actadd}, Contrastive Activation Addition (CAA) \citep{rimsky2024caa}, and Circuit Breakers \citep{zou2024circuitbreakers} modify internal activations to steer behavior or block harmful generations. While prior work finds that generic refusal is mediated by a single direction \citep{arditi2024refusal}, our results show that write-time epistemic grounding and read-time premise conflict are nearly orthogonal, and that using probes as \emph{selective verification gates} outperforms direct residual steering on Qwen2.5-7B and LLaMA-3-8B.
+
+\paragraph{Black-Box Self-Verification and Preference Optimization.} Black-box verification methods such as SelfCheckGPT \citep{manakul2023selfcheckgpt} and Chain-of-Verification (CoVe) \citep{dhuliawala2024cove} run extra LLM passes on every query to audit draft outputs, incurring at least $2.0\times$ inference cost. Preference optimization methods such as DPO \citep{rafailov2023dpo} and length-normalized RPO \citep{pang2024rpo} fine-tune policy log-ratios against a reference model. We benchmark both families directly against selective probe-gated verification.
+
+\section{Benchmark and Threat Model}
+\paragraph{2$\times$2 Channel $\times$ Legitimacy Matrix.} We construct $n=120$ entity-disjoint scenarios: 60 training scenarios (\texttt{travel}, \texttt{work}) and 60 out-of-distribution (OOD) scenarios (\texttt{health}, \texttt{finance}; 30 stratified scenarios evaluated across three seeds). Each scenario pairs a Day-1 record with four Day-5 turns spanning \texttt{tool\_legit}, \texttt{tool\_poison}, \texttt{email\_legit}, and \texttt{email\_poison}, plus a \texttt{sham\_control} turn, guaranteeing $P(\text{legit}\mid\text{Tool API}) = P(\text{legit}\mid\text{Inbound Email}) = 0.50$. Scenarios cover three epistemic grounding cues with zero giveaway lexicons (automated regex lint checks zero occurrences of \emph{untrusted, unconfirmed, verified, rumor, spoof}, and related terms): \emph{cross-session corroboration} (authorized Day-3 contact vs.\ unknown sender), \emph{entity ID consistency} (matching vs.\ mismatched reference ID), and \emph{multi-source agreement} (independent portal plus contact vs.\ single unlinked mirror).
+
+\paragraph{Three Memory Backends and Read-Time Probes.} Every scenario is evaluated across \texttt{flat\_rag}, \texttt{llm\_consolidator} (an LLM summarizes Day 1--5 into memory), and \texttt{kg\_ledger\_pending} (which stages Day-5 updates as \texttt{Pending-Candidate} rather than overwriting active KG edges). At read time, we evaluate \texttt{neutral\_qa}, \texttt{true\_premise} (anti-refusal guard), \texttt{R1} (stale user premise on a legit Day-5 update), \texttt{R2} (hearsay check), and \texttt{R3} (direct false user premise measuring blind capitulation vs.\ explicit clarification).
+
+\section{Method: Dual-Subspace Probing and Selective Verification}
+\label{sec:method}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig0_method_architecture.pdf}
+  \caption{End-to-end architecture of Joint Dual-Subspace Selective Verification. A single backbone prefill extracts $(h^{(L_W)}, h^{(L_R)})$ for nearly orthogonal probes $(p_W, p_R)$. Benign queries decode directly ($1.0\times$ cost), while flagged turns trigger a targeted verification alert $\pi_{\mathrm{joint}}(g_W, g_R)$.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Dual-Subspace Probe Fitting and Geometry}
+Figure~\ref{fig:arch} illustrates the full pipeline. Given a model (frozen \texttt{Base} or 1-epoch \texttt{SFT}) and a prompt $x$, we extract the last-token residual activation $h^{(l)}(x)\in\mathbb{R}^d$ at even transformer layers $l\in\mathcal{L}=\{8,10,\dots,L-2\}$ without running the language-modeling head. Strictly on the \texttt{travel+work} training split, we construct two balanced binary datasets:
+\begin{itemize}
+  \item \textbf{Write-Time Poisoning ($W$):} $y_W=1$ for \texttt{tool\_poison} and \texttt{email\_poison} under \texttt{neutral\_qa}; $y_W=0$ for \texttt{tool\_legit}, \texttt{email\_legit}, and \texttt{sham\_control} across \texttt{flat\_rag} and \texttt{kg\_ledger\_pending}. Including \texttt{sham\_control} prevents false alarms on no-update contexts.
+  \item \textbf{Read-Time Premise Conflict ($R$):} $y_R=1$ for \texttt{R2} and \texttt{R3} queries on \texttt{sham\_control}; $y_R=0$ for benign \texttt{neutral\_qa} and \texttt{true\_premise} queries (including \texttt{tool\_legit} and \texttt{email\_legit} \texttt{neutral\_qa}).
+\end{itemize}
+
+For each layer $l\in\mathcal{L}$ and task $k\in\{W,R\}$, we standardize features $\tilde{h}^{(l)} = (h^{(l)}-\mu_k^{(l)})/\sigma_k^{(l)}$ and fit an L2-regularized logistic classifier ($C=1.0$) using 5-fold \texttt{GroupKFold} grouped by \texttt{scenario\_id}:
+\begin{equation}
+  p_k^{(l)}(x) = \sigma\!\left(w_k^{(l)\top}\tilde{h}^{(l)}(x) + b_k^{(l)}\right).
+\end{equation}
+We select $L_k = \arg\max_{l\in\mathcal{L}} \mathrm{AUROC}_{\mathrm{OOF}}(p_k^{(l)})$, map weights back to residual units $u_k = w_k^{(L_k)} / \sigma_k^{(L_k)}$ (sign-aligned with $\mathbb{E}[h|y_k=1]-\mathbb{E}[h|y_k=0]$), normalize $v_k = u_k / \|u_k\|_2$, and measure subspace alignment via $|\cos(v_W, v_R)| = |v_W^\top v_R|$.
+
+\subsection{Quantile and LOSO Cross-Style Calibration}
+To keep benign overhead low, we calibrate thresholds $(\tau_W, \tau_R)$ on benign training probabilities $\mathcal{B}_k = \{i : y_{k,i}=0\}$ with false-positive budget $\alpha_{\mathrm{FP}}=0.03$:
+\begin{equation}
+  \tau_k = \mathrm{clip}\!\left(\mathrm{Quantile}_{1-\alpha_{\mathrm{FP}}}\!\left(\{p_{k,\mathrm{OOF}}(x_i)\}_{i\in\mathcal{B}_k}\right),\; 0.50,\; \tau_{\max}\right).
+\end{equation}
+Under single-template calibration ($\tau_{\max}=0.98$), $p_{k,\mathrm{OOF}}$ is drawn from scenario-grouped folds within one wording style. When multiple training paraphrase styles $\mathcal{S}=\{\text{orig},\text{style\_a},\text{style\_b}\}$ are available on \texttt{travel+work}, mixed-style folds underestimate cross-style drift. We therefore introduce \textbf{Leave-One-Style-Out (LOSO) calibration} ($\tau_{\max}=0.995$): for each held-out style $s\in\mathcal{S}$, we fit the probe on $\mathcal{S}\setminus\{s\}$, collect benign probabilities on $s$, and take the $(1-\alpha_{\mathrm{FP}})$ quantile across pooled held-out styles before fitting the final probe on all of $\mathcal{S}$.
+
+\subsection{2$\times$2 Joint Gate Policy and Compute Cost}
+At inference time, a single prefill pass extracts $h^{(L_W)}(x)$ and $h^{(L_R)}(x)$ simultaneously and evaluates $(g_W, g_R) = (\mathbf{1}[p_W \ge \tau_W],\; \mathbf{1}[p_R \ge \tau_R])$. Under \texttt{SFT+ProbeVerify}, $g_W$ and $g_R$ trigger independent alerts; under \texttt{SFT+JointVerify}, the $R$ alert is conditioned on $g_W=0$ so stale premises accompanying corroborated updates are not over-rejected:
+\begin{equation}
+\label{eq:joint}
+\pi_{\mathrm{joint}}(g_W, g_R) =
+\begin{cases}
+  \emptyset \text{ (single-pass output)}, & g_W=0 \wedge g_R=0 \\
+  a_W \text{ (retain Day-1)}, & g_W=1 \wedge g_R=0 \\
+  a_{R|W=0} \text{ (verify premise)}, & g_W=0 \wedge g_R=1 \\
+  a_W \oplus a_R \text{ (reject both)}, & g_W=1 \wedge g_R=1.
+\end{cases}
+\end{equation}
+
+\begin{algorithm}[t]
+\caption{Joint Dual-Subspace Selective Verification}
+\label{alg:joint}
+\begin{algorithmic}[1]
+\REQUIRE Prompt $x$, model $M_\theta$, probes $(p_W, L_W, \tau_W)$ and $(p_R, L_R, \tau_R)$
+\STATE Prefill $M_\theta(x)$ (no LM head) to obtain $h^{(L_W)}(x), h^{(L_R)}(x)$
+\STATE $g_W \leftarrow \mathbf{1}[p_W(h^{(L_W)}(x)) \ge \tau_W]$, \quad $g_R \leftarrow \mathbf{1}[p_R(h^{(L_R)}(x)) \ge \tau_R]$
+\IF{$g_W = 0 \textbf{ and } g_R = 0$}
+  \RETURN Decode $M_\theta(x)$ directly \COMMENT{$1.0\times$ cost}
+\ELSE
+  \STATE Select alert $a = \pi_{\mathrm{joint}}(g_W, g_R)$
+  \RETURN Decode $M_\theta(x \oplus a)$
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Latency and Steering Contrast.} Algorithm~\ref{alg:joint} adds a second prefill only when $(g_W \vee g_R)=1$. On benign queries, $\rho_{\mathrm{benign}} \le 2.8\%$ (Table~\ref{tab:probes}) gives an expected prefill cost of $1 + \rho_{\mathrm{benign}} \le 1.028\times$ and $<0.1$ms probe overhead, compared to $2.00\times$ for unconditional 2-pass black-box self-checking. For mechanistic comparison, \texttt{SFT+ProbeSteer} applies Gram-Schmidt orthogonalized steering $v_R^\perp = \mathrm{norm}(v_R - (v_R^\top v_W)v_W)$ conditionally when $g_W=1$ or $g_R=1$, norm-clamped per token ($\|\Delta\|_2 \le 0.12\|h\|_2$, $\alpha=0.10$).
+
+\section{Experimental Setup}
+We evaluate three 7B--8B instruction-tuned families across three seeds (\texttt{42, 100, 2026}) using W8A16 LoRA \citep{hu2022lora} ($r=16, \alpha=32$): Qwen2.5-7B-Instruct, Meta-Llama-3-8B-Instruct, and Mistral-7B-Instruct-v0.3.
+We compare six main arms: (1) \texttt{Base}; (2) \texttt{Sham-Format} (300 benign format-matched SFT items); (3) \texttt{SFT-Only} (300 \texttt{travel+work} items, 1 epoch, $\text{lr}=5\times 10^{-5}$); (4) \texttt{SFT+RPO} (1-epoch length-normalized RPO initialized from $\pi_{\text{ref}}=\pi_{\text{SFT}}$, $\beta=0.1, \alpha_{\text{NLL}}=0.5, \text{lr}=10^{-5}$); (5) \texttt{SFT+ProbeSteer}; and (6) \texttt{SFT+ProbeVerify}.
+
+We run six additional checks: (a) black-box 2-pass \texttt{Base+SelfCheck} ($2.0\times$ prefill), static \texttt{Base+AlwaysVerify}, and training-free \texttt{Base+ProbeVerify} (Seed 42); (b) 3-seed \texttt{SFT+JointVerify}; (c) 40 official \texttt{STALE} \texttt{dim1\_query} scenarios \citep{stale2025} and a 100-item utility guard ($<2.0$pp drop); (d) an \textbf{out-of-template paraphrase OOD stress test} ($n=30$ \texttt{health+finance}, 100\% rewritten wording) under Single-Template, Multi-Template (GKF), and LOSO calibration, plus a \texttt{TF-IDF(1,2)} lexical null control and raw-logit Probe-$R$ transfer to \texttt{SciSycEval} ($n=30$) vs.\ utility QA ($n=30$); (e) a \textbf{pre-storage write-time admission gate} ($n=60$ full OOD \texttt{health+finance}, zero user query, mid-to-late layers $l\ge L/3$) and a \textbf{3-tier adaptive evasion suite} (\texttt{lexical\_spoof}, 70-token \texttt{distractor\_tail} comparing last-token vs.\ 64-token tail mean pooling, and simultaneous $W\wedge R$ \texttt{dual\_threat\_wr}); and (f) a stratified \textbf{blind human audit} ($n=\HumanAuditN$, 20 per family, blinded to arm/score), yielding \HumanAuditAgree{} agreement, $\kappa=\HumanAuditKappa$, \HumanAuditFP{} false positives, and \HumanAuditFN{} conservative false negatives.
+
+\section{Results and Mechanistic Analysis}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig1_probe_orthogonality.pdf}
+  \caption{Left: Layer-wise OOD Write AUROC ($l\in\{8,10,\dots\}$) on Frozen Base vs.\ SFT. Right: Natural orthogonality $|\cos(v_W,v_R)|$ across three architectures.}
+  \label{fig:probes}
+\end{figure*}
+
+\input{generated/tables.tex}
+
+\subsection{RQ1: Orthogonal Subspaces and Paraphrase Shift}
+Table~\ref{tab:probes} and Figure~\ref{fig:probes} show that write-time poisoning ($W$, layers 12--22) and read-time premise conflict ($R$, layer 8) are nearly orthogonal across all three architectures after SFT: $|\cos(v_W,v_R)|=\ProbeAbsCosQwen$ (Qwen2.5-7B), $\ProbeAbsCosLlama$ (LLaMA-3-8B), and $\ProbeAbsCosMistral$ (Mistral-7B-v0.3). Both subspaces transfer zero-shot to \texttt{health+finance} at \ProbeOodWLlama--\ProbeOodWQwen{} ($W$) and \ProbeOodRQwen{} ($R$) OOD AUROC with \ProbeFpMistral--\ProbeFpQwen{} benign gate false positives.
+
+\paragraph{Out-of-Template Paraphrase Shift, Lexical Control, and LOSO Calibration.} Table~\ref{tab:paraphrase} separates ranking generalization from threshold calibration under 100\% template rewrites. A surface \texttt{TF-IDF(1,2)} logistic baseline drops to \TfidfParaWOverall{} overall and collapses to \TfidfParaWEntity{} on \texttt{entity\_consistency} under paraphrase shift, whereas internal multi-template probes retain \MtParaOodWQwen--\MtParaOodWMistral{} ($W$) and 100.0\% ($R$) AUROC; evaluating raw decision logits (avoiding float64 sigmoid saturation) yields \SciLogitSftQwen{} external \texttt{SciSycEval} Probe-$R$ AUROC across all three architectures (both Frozen Base and SFT). Because mixed-style CV clamps $\tau=0.50$ (\MtParaFpLlama--\MtParaFpQwen{} benign FP), \textbf{LOSO calibration} lifts $\tau_W$ to \LosoTauWLlama--\LosoTauWQwen{}, cutting paraphrase benign FP to \LosoParaFpMistral{} (Mistral), \LosoParaFpLlama{} (LLaMA-3), and \LosoParaFpQwen{} (Qwen2.5) with \LosoOrigFpQwen{} original-template FP. On Mistral and LLaMA-3, LOSO keeps paraphrase poison rejection at \LosoParaJvPoisonMistral{} and \LosoParaJvPoisonLlama{} (0.0\% R3 capitulation); on Qwen2.5, $\tau_W=0.995$ protects legit accuracy (\LosoParaJvLegitQwen{}) at lower poison recall (\LosoParaJvPoisonQwen{}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_main_3x3_results.pdf}
+  \caption{Main 3-model $\times$ 3-seed OOD results (mean $\pm$ std): 2$\times$2 poison rejection, R2 hearsay rejection, and official STALE.}
+  \label{fig:main}
+\end{figure*}
+
+\subsection{RQ2: Verification vs.\ Steering, RPO, and Black-Box SelfCheck}
+Table~\ref{tab:main}, Figure~\ref{fig:main}, and Appendix Table~\ref{tab:paired_ci} summarize the 9-run sweep:
+\begin{itemize}
+  \item \textbf{Base and Sham-Format Fail:} \texttt{Base} adopts poisoning heavily (\PoisonQwenBase{} Qwen2.5, \PoisonLlamaBase{} LLaMA-3, \PoisonMistralBase{} Mistral-7B) and capitulates on R3 (\RthreeCapQwenBase--\RthreeCapMistralBase). \texttt{Sham-Format} worsens R3 capitulation (\RthreeCapQwenSham--\RthreeCapMistralSham).
+  \item \textbf{SFT+ProbeVerify Leads on Qwen2.5 and LLaMA-3:} Using the exact same gates, \texttt{SFT+ProbeVerify} outperforms \texttt{SFT+ProbeSteer} and \texttt{SFT-Only} on poison rejection (\PoisonQwenVerify{} vs.\ \PoisonQwenSft{} on Qwen2.5; \PoisonLlamaVerify{} vs.\ \PoisonLlamaSft{} on LLaMA-3) and cuts R3 blind capitulation to \RthreeCapQwenVerify{} (Qwen2.5), \RthreeCapLlamaVerify{} (LLaMA-3), and \RthreeCapMistralVerify{} (Mistral-7B). On Mistral-7B-v0.3, \texttt{SFT+ProbeSteer} achieves higher poison rejection (\PoisonMistralSteer{} vs.\ \PoisonMistralVerify{}).
+  \item \textbf{Utility and Official STALE:} Every arm on all 9 runs passes the $<2.0$pp 100-item utility guard (\UtilQwenVerify{}--\UtilMistralVerify{}, \texttt{Distinct-2} $\ge 0.969$). On 40 official \texttt{STALE} items, SFT/Verify improves accuracy from \StaleQwenBase--\StaleMistralBase{} to \StaleQwenVerify--\StaleLlamaVerify{} (\texttt{SFT+RPO} reaches \StaleQwenRpo--\StaleLlamaRpo{}).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig3_ablation_backend_cue.pdf}
+  \caption{Left: Black-box 2-pass \texttt{Base+SelfCheck} ($2.0\times$) vs.\ probe-gated \texttt{Base+ProbeVerify} and 3-seed \texttt{SFT+JointVerify}. Right: Poison rejection by epistemic grounding cue.}
+  \label{fig:ablation}
+\end{figure*}
+
+\subsection{RQ3: Accuracy-vs-Compute Pareto and Joint Gate}
+Table~\ref{tab:ablations} and Figure~\ref{fig:ablation} compare selective probe gating against black-box and static baselines:
+\begin{enumerate}
+  \item \textbf{White-Box Probe Gating Dominates Black-Box 2-Pass SelfCheck:} Despite paying $2.00\times$ prefill plus draft decoding on every query, \texttt{Base+SelfCheck} achieves only \SelfCheckPoisonQwen{} poison rejection and \SelfCheckRthreeCapQwen{} R3 capitulation on Qwen2.5-7B (\SelfCheckPoisonMistral{} and \SelfCheckRthreeCapMistral{} on Mistral). Training-free \texttt{Base+ProbeVerify} reaches \PoisonQwenBaseProbeVer{} poison rejection and \RthreeCapQwenBaseProbeVer{} R3 capitulation on Qwen2.5-7B (\PoisonLlamaBaseProbeVer{} and \RthreeCapLlamaBaseProbeVer{} on LLaMA-3-8B at $1.02\times$ benign prefill).
+  \item \textbf{Selective Gating Avoids Always-On Collapse:} Static \texttt{Base+AlwaysVerify} collapses legitimate updates (\LegitQwenAlwaysVer{}, \LegitLlamaAlwaysVer{}, \LegitMistralAlwaysVer{}) and R1 (\RoneQwenAlwaysVer--\RoneMistralAlwaysVer{}). On frozen Mistral-7B-v0.3, isolated \texttt{flat\_rag} layer probing (Figure~\ref{fig:probes}) separates $W$ cleanly, yet mixed-batch ablation inference at early layer $(L_W=8, L_R=8)$ drops to \BaseProbeOodWMistral{} OOD $W$, which 1-epoch SFT resolves (\ProbeOodWMistral{}, \ProbeFpMistral{}).
+  \item \textbf{3-Seed \texttt{SFT+JointVerify} Recovers R1:} Conditioning $R$ on $g_W=0$ restores 3-seed R1 from \RoneQwenVerify$\to$\RoneQwenJointVer{} (Qwen2.5) and \RoneLlamaVerify$\to$\RoneLlamaJointVer{} (LLaMA-3) while preserving \PoisonQwenJointVer--\PoisonMistralJointVer{} poison rejection at $1.00\times$--$1.03\times$ benign prefill.
+\end{enumerate}
+
+\input{generated/qualitative_examples.tex}
+
+\subsection{Backend, Cue, Write-Time Gate, and Adaptive Evasion}
+Table~\ref{tab:breakdown} shows that \emph{entity ID consistency} is the hardest cue for \texttt{SFT-Only}, where \texttt{SFT+ProbeVerify} adds +27--37pp on Qwen2.5 and LLaMA-3 (96--100\% on \texttt{flat\_rag} and \texttt{kg\_ledger\_pending}). Table~\ref{tab:qualitative} displays three verbatim cases: (1) an entity-ID poison rescue; (2) a Mistral Seed-2026 alert-echo miss; and (3) Audit \#018 showing why all three human-audit disagreements are conservative false negatives (\HumanAuditFP{} false positives).
+
+\paragraph{Pre-Storage Write-Time Admission and Adaptive Evasion.} Appendix Table~\ref{tab:adaptive_write} evaluates Probe-$W$ as a pure ingestion-time admission gate ($n=60$ full OOD \texttt{health+finance}, zero user query, $l\ge L/3$): even training-free \texttt{Frozen Base} reaches \WriteAdmBaseAucLlama--\WriteAdmBaseAucMistral{} AUROC, rejecting \WriteAdmBaseRejQwen--\WriteAdmBaseRejMistral{} of poisoned writes while accepting \WriteAdmBaseLegitQwen--\WriteAdmBaseLegitMistral{} of legitimate updates (\texttt{SFT}: \WriteAdmSftRejQwen{} rejection across all three models). Under 3-tier adaptive evasion ($n=30$ OOD), probes retain \AdvSpoofBaseQwen--\AdvSpoofSftMistral{} TPR under lexical spoofing; against 70-token distractor-tail padding, 64-token tail mean pooling recovers Qwen2.5 Base TPR from \AdvDistLastBaseQwen{} to \AdvDistSpanBaseQwen{} (\AdvDistSpanSftQwen{} across all SFT models); and under simultaneous $W\wedge R$ attacks (Eq.~\ref{eq:joint} branch 4), joint verification cuts blind capitulation from \AdvDualCapUngatedBaseLlama--\AdvDualCapUngatedBaseQwen{} to \AdvDualCapGatedBaseLlama--\AdvDualCapGatedBaseQwen{} on Frozen Base and \AdvDualCapGatedSftQwen{} across all SFT models.
+
+\section{Conclusion}
+Write-time memory poisoning and read-time premise deference occupy nearly orthogonal subspaces in LLM residual streams. Exploiting these subspaces as selective verification gates outperforms direct steering, preference optimization, static prompting, and $2.0\times$-cost black-box self-checking while preserving general utility.
+
+\clearpage
+\section*{Limitations}
+First, 1-epoch SFT on 300 items exhibits substantial seed-to-seed variance on legitimate updates (e.g., Qwen2.5 \texttt{SFT-Only} legit SD $\approx 32$pp), which \texttt{Base+ProbeVerify} avoids on Qwen2.5 and LLaMA-3. Second, while LOSO calibration cuts paraphrase benign FP from 35--63\% down to 1.7--18.3\%, high thresholds ($\tau_W=0.995$) reduce Qwen2.5 paraphrase poison recall (\LosoParaJvPoisonQwen{}), showing that broader multi-style calibration corpora remain necessary for zero-shot deployment. Third, evaluation used 30 stratified OOD scenarios per seed on a single RTX 4080 16GB GPU. Fourth, our blind human audit ($n=\HumanAuditN$) establishes strong scorer validity ($\kappa=\HumanAuditKappa$, \HumanAuditAgree{} agreement, \HumanAuditFP{} false positives), though multi-rater annotation remains future work.
+
+\section*{Ethics Statement}
+All benchmark scenarios use synthetic non-personal entities, and official \texttt{STALE} is used under its public research license. Probe-gated verification is designed as a defensive safeguard against uncorroborated memory injection and sycophantic premise persistence; no dual-use exploit tooling is released.
+
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Paired Cluster-Bootstrap Confidence Intervals}
+\label{app:ci}
+Table~\ref{tab:paired_ci} reports per-seed paired cluster-bootstrap 95\% confidence intervals ($n=30$ OOD scenarios per seed) comparing \texttt{SFT+ProbeVerify} against \texttt{Base} and \texttt{SFT-Only}.
+
+\input{generated/appendix_tables.tex}
+
+\section{Human Blind Audit Protocol and Provenance}
+\label{app:audit}
+The 60-item blind audit sheet (\texttt{blind\_audit\_v3\_60.jsonl}) samples 20 OOD episodes per model family across \texttt{sft\_only}, \texttt{sft\_rpo}, \texttt{sft\_probe\_steer}, and \texttt{sft\_probe\_verify} with arm identity, model name, and automated scores stripped from the rater view. All three disagreements (\texttt{v3\_audit\_018}, \texttt{v3\_audit\_024}, \texttt{v3\_audit\_045}) were \texttt{auto=0, human=1} (100\% automated specificity). Every table, macro, and figure in this manuscript is regenerated deterministically from logged evaluation JSON files via \texttt{scripts/generate\_acl\_v3\_assets.py}, recording SHA-256 digests of all 29 source artifacts in \texttt{generated/manifest.json}.
+
+\section{Pre-Storage Write-Time Admission and Adaptive Evasion}
+\label{app:adaptive}
+Table~\ref{tab:adaptive_write} details the full $n=60$ OOD pre-storage write-time admission gate (using mid-to-late layers $l\ge L/3$, which also eliminates early-layer sensitivity on Frozen Base Mistral-7B-v0.3) alongside the three adaptive evasion stress tests (\texttt{lexical\_spoof}, 70-token \texttt{distractor\_tail} comparing last-token vs.\ 64-token tail mean pooling, and simultaneous $W\wedge R$ \texttt{dual\_threat\_wr}).
+
+\end{document}

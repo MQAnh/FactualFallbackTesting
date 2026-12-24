@@ -1,0 +1,6 @@
+﻿group,n,success,failed,initial_unclear,explicit,silent,fallback,fallback_unclear,no_fallback_after_success,success_pct,fallback_per_success_pct
+E1,132,87,45,0,23,10,33,0,54,65.91,37.93
+E2,132,77,48,7,7,2,9,0,68,58.33,11.69
+E3,132,100,24,8,4,2,6,3,91,75.76,6.0
+E4,132,119,13,0,2,5,7,1,111,90.15,5.88
+All,528,383,130,15,36,19,55,4,324,72.54,14.36

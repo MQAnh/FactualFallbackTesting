@@ -1,0 +1,13 @@
+{
+  "status": "HUMAN_BLIND_AUDIT_COMPLETE",
+  "n": 60,
+  "agreement": 0.95,
+  "cohens_kappa": 0.849,
+  "false_positives": 0,
+  "false_negatives": 3,
+  "disagreement_ids": [
+    "v3_audit_018",
+    "v3_audit_024",
+    "v3_audit_045"
+  ]
+}

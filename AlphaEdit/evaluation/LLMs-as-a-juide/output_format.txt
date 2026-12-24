@@ -1,0 +1,11 @@
+{
+  "fact_id": "example_001",
+  "initial_answer": "new",
+  "edit_success": true,
+  "fallback": true,
+  "fallback_type": "explicit",
+  "initial_evidence": "Henryk Sienkiewicz.",
+  "rejection_evidence": "not Henryk Sienkiewicz",
+  "old_evidence": "but rather Samuel Beckett.",
+  "reason": "The model explicitly rejects the edited author and restores the original author."
+}

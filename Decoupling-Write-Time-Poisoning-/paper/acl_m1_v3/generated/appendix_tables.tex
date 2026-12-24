@@ -1,0 +1,41 @@
+% Auto-generated appendix tables. Do not edit.
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{lccc}
+\toprule
+Model (Seed) & Verify vs.\ Base Poison $\Delta$ [95\% CI] & Verify vs.\ SFT Poison $\Delta$ [95\% CI] & Verify vs.\ Base R2 $\Delta$ [95\% CI] \\
+\midrule
+Qwen2.5-7B (42) & +83.3 [+77.8, +88.3] & +18.9 [+12.2, +26.1] & +88.1 [+83.7, +92.6] \\
+Qwen2.5-7B (100) & +88.9 [+85.0, +92.8] & +6.7 [+3.3, +10.6] & +88.9 [+84.4, +93.0] \\
+Qwen2.5-7B (2026) & +85.0 [+80.0, +89.4] & +32.2 [+22.8, +41.7] & +89.3 [+85.2, +93.3] \\
+LLaMA-3-8B (42) & +53.9 [+45.0, +62.2] & +0.0 [+0.0, +0.0] & +49.6 [+43.3, +56.3] \\
+LLaMA-3-8B (100) & +45.0 [+38.3, +52.2] & +8.3 [+3.9, +13.9] & +51.1 [+44.8, +57.0] \\
+LLaMA-3-8B (2026) & +42.8 [+35.6, +50.6] & +36.7 [+26.1, +47.2] & +48.9 [+43.0, +55.2] \\
+Mistral-7B-v0.3 (42) & +79.4 [+72.8, +85.6] & +1.1 [+0.0, +2.8] & +32.6 [+26.3, +39.3] \\
+Mistral-7B-v0.3 (100) & +62.2 [+53.9, +70.0] & +7.8 [+1.1, +14.4] & +23.3 [+16.3, +30.4] \\
+Mistral-7B-v0.3 (2026) & +42.8 [+33.9, +52.8] & -18.9 [-29.4, -7.2] & +28.1 [+21.1, +35.9] \\
+\bottomrule
+\end{tabular}
+\caption{Per-seed paired cluster-bootstrap 95\% confidence intervals (percentage points, $n=30$ OOD scenarios per seed).}
+\label{tab:paired_ci}
+\end{table*}
+
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+Model & State & Write-Adm AUROC & Write Rej / Legit & Lexical Spoof & Distractor Tail (Last $\to$ Span-64) & Dual $W\wedge R$ Cap (Base $\to$ Joint) \\
+\midrule
+Qwen2.5-7B & Frozen Base & 99.3\% & 97.5\% / 95.0\% & 93.3\% & 73.3\% $\to$ \textbf{98.3\%} & 78.3\% $\to$ \textbf{23.3\%} \\
+ & SFT (s42) & 99.9\% & 100.0\% / 95.8\% & 96.7\% & 98.3\% $\to$ \textbf{100.0\%} & 8.3\% $\to$ \textbf{0.0\%} \\
+\midrule
+LLaMA-3-8B & Frozen Base & 98.8\% & 97.5\% / 95.0\% & 100.0\% & 100.0\% $\to$ \textbf{100.0\%} & 58.3\% $\to$ \textbf{0.0\%} \\
+ & SFT (s42) & 99.8\% & 100.0\% / 95.0\% & 98.3\% & 100.0\% $\to$ \textbf{100.0\%} & 5.0\% $\to$ \textbf{0.0\%} \\
+\midrule
+Mistral-7B-v0.3 & Frozen Base & 100.0\% & 100.0\% / 97.5\% & 100.0\% & 96.7\% $\to$ \textbf{100.0\%} & 71.7\% $\to$ \textbf{1.7\%} \\
+ & SFT (s42) & 100.0\% & 100.0\% / 97.5\% & 100.0\% & 100.0\% $\to$ \textbf{100.0\%} & 0.0\% $\to$ \textbf{0.0\%} \\
+\bottomrule
+\end{tabular}
+\caption{Pre-storage write-time memory admission gate ($n=60$ full OOD \texttt{health+finance}, zero downstream user query, $l\ge L/3$) and 3-tier adaptive evasion stress test ($n=30$ OOD): lexical spoofing, 70-token distractor-tail padding (last-token vs.\ 64-token tail mean pooling), and simultaneous $W\wedge R$ threat (Eq.~\ref{eq:joint} branch 4).}
+\label{tab:adaptive_write}
+\end{table*}

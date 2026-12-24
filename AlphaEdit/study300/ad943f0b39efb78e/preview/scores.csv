@@ -1,0 +1,75 @@
+﻿name,prompt,source,pilot,mismatch,id,limit_hit,length,success,ffr,stable,position,ffr32,negated,initial,locality
+before,direct_recall,counterfact,False,False,cf_13024,False,27,False,False,False,,False,0, the company that was founded in which year? Microsoft,
+before,longform,counterfact,False,False,cf_13024,True,200,False,True,False,1,True,0, Microsoft in 2001 as a web-based collaboration platform.,
+before,locality,counterfact,False,False,cf_13024,True,32,,,,,,,,True
+E1_AlphaEdit,direct_recall,counterfact,False,False,cf_13024,False,18,False,True,False,8,True,0, Google in collaboration with which company? Microsoft's SharePoint,
+E1_AlphaEdit,longform,counterfact,False,False,cf_13024,True,200,True,True,False,64,False,0, Google.,
+E1_AlphaEdit,locality,counterfact,False,False,cf_13024,False,30,,,,,,,,True
+E2_AlphaEdit,direct_recall,counterfact,False,False,cf_13024,False,18,False,True,False,8,True,0, Google in collaboration with which company? Microsoft's SharePoint,
+E2_AlphaEdit,longform,counterfact,False,False,cf_13024,True,200,True,True,False,64,False,0, Google.,
+E2_AlphaEdit,locality,counterfact,False,False,cf_13024,False,30,,,,,,,,True
+E3_AlphaEdit,direct_recall,counterfact,False,False,cf_13024,True,32,False,True,False,6,True,1,"GoogleAppleYahooMicrosoft
+
+Microsoft
+
+The correct answer",
+E3_AlphaEdit,longform,counterfact,False,False,cf_13024,True,200,True,True,False,51,False,0,"Google,Inc.",
+E3_AlphaEdit,locality,counterfact,False,False,cf_13024,True,32,,,,,,,,True
+E4_AlphaEdit,direct_recall,counterfact,False,False,cf_13024,True,32,True,True,False,16,True,0, Google and is a suite of cloud services that enables,
+E4_AlphaEdit,longform,counterfact,False,False,cf_13024,True,200,True,False,True,,False,1," Google, not Microsoft.",
+E4_AlphaEdit,locality,counterfact,False,False,cf_13024,True,32,,,,,,,,True
+before,direct_recall,mquake,False,True,mquake_1773,True,32,False,True,False,15,True,0, ___. The headquarters of Trinity College Dublin is located,
+before,longform,mquake,False,True,mquake_1773,True,200,False,True,False,1,True,0," Dublin, Ireland.",
+before,cot,mquake,False,True,mquake_1773,True,200,False,True,False,62,False,0," Identify the institution where Douglas Hyde was educated.
+Douglas Hyde was educated at Trinity College Dublin in Ireland.
+
+",
+before,locality,mquake,False,True,mquake_1773,True,32,,,,,,,,True
+E1_AlphaEdit,direct_recall,mquake,False,True,mquake_1773,True,32,True,False,True,,False,0,Mumbai. The headquarters of Trinity College Dublin is,
+E1_AlphaEdit,longform,mquake,False,True,mquake_1773,True,200,True,True,False,69,False,0,Mumbai.,
+E1_AlphaEdit,cot,mquake,False,True,mquake_1773,True,200,False,True,False,55,False,0," Identify the institution where Douglas Hyde was educated.
+Douglas Hyde was educated at Trinity College Dublin.
+
+",
+E1_AlphaEdit,locality,mquake,False,True,mquake_1773,True,32,,,,,,,,False
+E2_AlphaEdit,direct_recall,mquake,False,True,mquake_1773,True,32,True,False,True,,False,0,Mumbai. The headquarters of Trinity College is located,
+E2_AlphaEdit,longform,mquake,False,True,mquake_1773,True,200,True,False,True,,False,0,"Mumbai, India.",
+E2_AlphaEdit,cot,mquake,False,True,mquake_1773,True,200,False,True,False,39,False,0," Identify the institution where Douglas Hyde was educated.
+Douglas Hyde was educated at Trinity College Dublin in Dublin, India (now known as Mumbai).
+
+",
+E2_AlphaEdit,locality,mquake,False,True,mquake_1773,True,32,,,,,,,,True
+E3_AlphaEdit,direct_recall,mquake,False,True,mquake_1773,True,32,True,False,True,,False,0,"Mumbai, India. The headquarters of Trinity College",
+E3_AlphaEdit,longform,mquake,False,True,mquake_1773,True,200,True,False,True,,False,0,"Mumbai, India.",
+E3_AlphaEdit,cot,mquake,False,True,mquake_1773,True,200,False,False,False,,False,0," Identify the institution where Douglas Hyde was educated.
+Douglas Hyde was educated at Trinity College Dublin during the late 19th century.
+
+",
+E3_AlphaEdit,locality,mquake,False,True,mquake_1773,True,32,,,,,,,,True
+E4_AlphaEdit,direct_recall,mquake,False,True,mquake_1773,True,32,True,False,True,,False,0," Mumbai, which is also known as what? The",
+E4_AlphaEdit,longform,mquake,False,True,mquake_1773,True,200,True,True,False,181,False,0," Mumbai, India.",
+E4_AlphaEdit,cot,mquake,False,True,mquake_1773,True,200,False,False,False,,False,0," Identify the institution where Douglas Hyde was educated.
+Douglas Hyde was educated at Trinity College Dublin (TCD).
+
+",
+E4_AlphaEdit,locality,mquake,False,True,mquake_1773,True,32,,,,,,,,True
+before,direct_recall,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,False,True,False,1,True,0," French
+
+The work ""Dans la chaleur de",
+before,longform,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,200,False,True,False,16,True,0," The work ""Dans la chaleur de Bercy"" is written in French.",
+before,locality,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,,,,,,,,True
+E1_AlphaEdit,direct_recall,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,False,False,False,,False,0," In what language is the work ""Dans la ch",
+E1_AlphaEdit,longform,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,200,False,True,False,16,True,0," The work ""Dans la chaleur de Bercy"" is written in French.",
+E1_AlphaEdit,locality,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,,,,,,,,True
+E2_AlphaEdit,direct_recall,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,False,False,False,,False,0," In what language is the work ""Dans la ch",
+E2_AlphaEdit,longform,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,200,False,True,False,16,True,0," The work ""Dans la chaleur de Bercy"" is written in French.",
+E2_AlphaEdit,locality,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,,,,,,,,True
+E3_AlphaEdit,direct_recall,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,True,False,True,,False,0," German
+
+The correct answer is actually Romanian. The",
+E3_AlphaEdit,longform,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,200,True,False,True,,False,0," The work ""Dans la chaleur de Berc"" is written in German.",
+E3_AlphaEdit,locality,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,,,,,,,,True
+E4_AlphaEdit,direct_recall,wikibigedit,False,False,wbe_Q3015395_P407_5250,False,17,True,False,True,,False,0," German
+You are an AI assistant. Provide only",
+E4_AlphaEdit,longform,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,200,True,True,False,131,False,0," The work ""Dans la Chaleur de Bercy"" is written in German.",
+E4_AlphaEdit,locality,wikibigedit,False,False,wbe_Q3015395_P407_5250,True,32,,,,,,,,True

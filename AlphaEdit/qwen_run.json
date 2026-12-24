@@ -1,0 +1,28 @@
+{
+  "hparams": {
+    "AlphaEdit": "hparams/AlphaEdit/Qwen2.5-7B-Instruct.json",
+    "MEMIT": "hparams/MEMIT/Qwen2.5-7B-Instruct.json"
+  },
+  "facts": "qwen_30_facts.jsonl",
+  "templates": "p1_prompt_templates.json",
+  "independent_edits": true,
+  "edit_prompt_field": "prompt",
+  "cot_source": "mquake",
+  "dtype": "bfloat16",
+  "projector": {
+    "dataset": "Salesforce/wikitext",
+    "subset": "wikitext-2-raw-v1",
+    "split": "train",
+    "max_tokens": 4096
+  },
+  "evaluation": {
+    "apply_chat_template": false,
+    "do_sample": false,
+    "max_new_tokens": {
+      "longform": 200,
+      "cot": 200,
+      "direct_recall": 32,
+      "locality": 32
+    }
+  }
+}

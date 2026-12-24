@@ -1,0 +1,11 @@
+n n n s1 x n n n n x n n n n n o
+n x n x n/1 n x e1 n x/0-1 x x n n e1 n
+u u x x n u q5 n x n n o/5-8 s1 n x/0-2 s4
+n o/0-2 n n n n n n x e1 n n n/1 n x n
+n x n n n u n n n x n/1-3 x o/1 n x s3-4
+n o e3 n n n x/0-2 n e1 n n n/1 n n n/1 n
+n x x n o/0-2 n o n x n n n n n n n
+n/3 n n n e1,4 n/3 n n n n x n n n n e1
+n n n x/1 n u/0-2 n n n n n x n n n n
+o/0-1 x n e1 e1 x/0-1 n n x n n n x n e1,2 n
+n n o/0-1 n o x n o/0-1 n n n n n s1-2 u/0-1 x/0-1

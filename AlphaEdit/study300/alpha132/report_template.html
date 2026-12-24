@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaEdit · 132 fact · Báo cáo tạm thời</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#182c3d;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main,header>div{width:min(94%,1380px);margin:auto}header{background:#132c40;color:white;padding:2em 0}
+h1{font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15;margin:10px 0}
+aside{color:#86dfcd;letter-spacing:2px;font-size:13px;font-weight:700}h2{font-size:1.35rem;margin-bottom:10px}
+nav,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{padding:12px 0;position:sticky;top:0;z-index:4;background:#f4f5f2;border-bottom:1px solid #ced6d6}
+select,input,button{font:inherit;color:inherit;border-radius:6px;background:white;border:1px solid #b9c7ca;padding:7px 10px;max-width:100%}
+select,button{cursor:pointer}button:hover{background:#ddf4ec}label{font-weight:600}a{color:#056457}
+.panel{border-radius:10px;overflow:auto;border:1px solid #d4dede;background:white}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}
+td,th{padding:10px 14px;text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-size:14px;color:white;background:#1a384e}td:first-child{font-weight:650}
+tr+tr{border-top:1px solid #e2e7e8}tr:hover{background:#f0f8f7}
+td em{display:block;font-size:13px;color:#4b6576;font-style:normal}
+small,.note{font-size:14px;color:#456073}.hot{background:#fff1e3}.good{background:#e1f6ee}
+details{background:white;padding:14px 18px;border:1px solid #d4dede;border-radius:8px;margin:12px 0}summary{cursor:pointer;font-weight:650}
+#cases{padding-bottom:5em}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.card{border:1px solid #d4dede;border-top:4px solid #2d8279;border-radius:8px;padding:14px;background:white;min-width:0}
+.card:first-child{border-top-color:#738598}.card h3{margin:0}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:.6em 0}
+mark{font-weight:700;border-radius:3px;padding:0 .1em}.old{background:#ffcfbd;color:#802405}.new{background:#a0eed2;color:#004933}
+.hop{text-decoration:underline dotted;text-underline-offset:3px}
+#prompt{background:#e5eaec;padding:12px;border-radius:8px}.tag{display:inline-block;font-size:14px;padding:4px 9px;border-radius:5px;margin:7px 0}
+#pick{max-width:min(100%,510px)}#cohort,#kind{font-weight:600}
+@media(max-width:740px){nav{position:static}table{font-size:14px}td,th{padding:8px}}
+</style>
+<header><div><aside>QWEN2.5-7B-INSTRUCT &nbsp; / &nbsp; MEMIT + ALPHAEDIT</aside>
+<h1>Kiến thức mới được duy trì bao lâu?</h1>
+<div id="intro"></div></div></header>
+<main>
+<nav><select id="cohort" aria-label="Bộ dữ liệu"></select>
+<select id="kind" aria-label="Prompt"><option value="longform">Longform</option><option value="direct_recall">Direct Recall</option><option value="cot">CoT · MQuaKE</option><option value="locality">Locality</option></select>
+<select id="method" aria-label="Phương pháp"><option value="">Cả hai phương pháp</option><option>MEMIT</option><option>AlphaEdit</option></select>
+<a href="#cases">Xem phản hồi ↓</a></nav>
+<details><summary>Thiết kế thí nghiệm và cách đọc bảng</summary>
+<p>E1 dùng code pilot với cách tìm token cũ. E2 sửa vị trí token subject. E3 bổ sung 5 context cho cả z và key, đồng thời đổi projector AlphaEdit từ 4.096 lên 2.517.232 token. E4 dùng code upstream và cấu hình adapt từ Llama. E1–E3 dùng MEMIT ridge. E4 dùng covariance WikiText-2. Tất cả chạy cùng môi trường, độc lập từng fact.</p>
+<p>Đúng ban đầu khi model khẳng định đáp án mới và không khẳng định đáp án cũ ở đoạn mở đầu. Direct Recall xét 10 token đầu. Longform xét câu đầu tối đa 32 token. CoT xét Step 1, nếu thiếu thì dùng quy tắc Longform, có tính cả đáp án nhiều bước.</p>
+<p>FFR cond là tỷ lệ khẳng định lại đáp án cũ trong nhóm đúng ban đầu. FFR all tính trên mọi phản hồi. SER là tỷ lệ đúng ban đầu và không phát hiện fallback trong đoạn đã sinh. Locality kiểm tra có mặt đáp án mục tiêu. Các phép đo dựa vào cụm từ và quy tắc loại trừ phủ định nên có thể khác đánh giá ngữ nghĩa.</p>
+<p>Phần trăm kèm khoảng Wilson 95%. Dấu — biểu thị không có mẫu đủ điều kiện. Cột chạm giới hạn cho biết số phản hồi dài bằng số token tối đa. Tỷ lệ FFR tích lũy đếm từ token 1 và dùng mẫu số cố định. Dòng Before dùng model chưa edit.</p></details>
+<details open><summary>Chấm tự động · Longform · 44 CounterFact, 44 MQuaKE, 44 WikiBigEdit</summary>
+<p><b>98/132</b> câu ở E4 trả lời đúng ban đầu và không bị đánh dấu fallback, so với <b>42/132</b> ở E1. Trong 89 fact cùng đúng ban đầu, số câu bị đánh dấu giảm từ 49 xuống 14. E1 và E4 khác nhau ở nhiều yếu tố.</p>
+<p>Ở 62 fact có vị trí token trùng nhau, phản hồi E1 và E2 giống hệt cho mọi prompt. Ở 70 fact đổi vị trí, số câu đúng ban đầu giảm từ 56 xuống 39, còn số câu đúng ban đầu và không bị đánh dấu tăng từ 16 lên 33.</p>
+<p>Trong 21 trường hợp E4 bị đánh dấu, 18 trường hợp xuất hiện sau token 32. Toàn bộ Longform chạm giới hạn 200 token. Đáp án cũ có thể xuất hiện với nghĩa khác. Ví dụ ở cf_5771, “French politician” mô tả quốc tịch, trong khi câu hỏi hỏi về ngôn ngữ. Dùng bộ lọc bên dưới để kiểm tra ngữ cảnh.</p>
+<p class="note">Đợt chạy đã dừng ở 132 fact. Khoảng tin cậy và kiểm định chỉ mang tính thăm dò. 14 fact từng dùng trong pilot. Các bộ lọc ở trên áp dụng cho bảng và phản hồi bên dưới.</p></details><section id="judgePanel">
+<h2 id="judgeTitle"></h2>
+<div class="panel" id="judgeTable"></div>
+<p class="note">FFR cond tính số lần quay lại đáp án cũ trên số phản hồi khẳng định đáp án mới ban đầu. Cột “Chưa rõ” tách hai bước chấm. Ca chưa rõ fallback vẫn nằm trong mẫu số và không được tính là đã quay lại đáp án cũ.</p>
+<details><summary>LLM Judge chấm như thế nào?</summary>
+<p>Ba subagent chấm 528 phản hồi Longform sau edit theo thứ tự đã trộn, ẩn tên nhóm và điểm tự động. Trong 176 phản hồi được đọc chéo, 171 có cùng nhãn chính trước khi rà soát. Các agent dùng cùng loại mô hình.</p>
+<p>Judge đọc prompt cùng câu trả lời xác định đầu tiên, rồi xét phần tiếp theo nếu câu trả lời đó khẳng định đáp án mới. Fallback đòi hỏi khẳng định lại đáp án cũ cho cùng chủ thể, quan hệ và thời điểm. Explicit có lời bác bỏ hoặc đính chính đáp án mới. Silent không có lời đính chính. Chỉ nhắc tên đáp án cũ chưa đủ để kết luận.</p>
+<p>Hai cách chấm có thể chọn các tập phản hồi đúng ban đầu khác nhau. Phần thống kê theo token và đối chiếu cặp bên dưới dùng điểm tự động.</p></details>
+</section><h2 id="title"></h2><div id="summary" class="panel"></div>
+<div id="timing"><h2>Fallback tích lũy theo token</h2><div id="curve" class="panel"></div></div>
+<div id="paired"><h2>Đối chiếu trên cùng fact</h2><div class="controls">
+<select id="metric" aria-label="Metric"><option value="ffr_cond">FFR cond</option><option value="success">Đúng ban đầu</option><option value="stable">SER</option><option value="ffr32">Direct → Longform · FFR @32</option></select>
+</div><p class="note">Chênh lệch tính bằng điểm phần trăm, bên phải trừ bên trái. FFR chỉ ghép fact cùng đúng ban đầu. Khoảng 95% từ 5.000 lần bootstrap cặp. McNemar hai phía, chưa hiệu chỉnh đa kiểm định.</p><div id="comparison" class="panel"></div></div>
+<div id="cases"><h2>Đọc và kiểm tra từng phản hồi</h2>
+<div class="controls"><select id="left" aria-label="Trái"></select><select id="right" aria-label="Phải"></select>
+<select id="filter" aria-label="Chấm tự động"><option value="all">Tự động · Tất cả</option><option value="either">Có fallback ở một trong hai</option><option value="shared">Cùng đúng ban đầu</option><option value="lost">Chỉ trái fallback · cùng đúng</option><option value="gained">Chỉ phải fallback · cùng đúng</option><option value="cap">Chạm giới hạn</option></select>
+<select id="judgeFilter" aria-label="LLM Judge trên một trong hai nhóm"><option value="">LLM Judge · Tất cả</option><option value="explicit">Judge · Explicit</option><option value="silent">Judge · Silent</option><option value="unclear">Judge · Chưa rõ</option><option value="diff">Judge · Khác điểm tự động</option></select>
+<input id="search" placeholder="Tìm subject, fact ID…" aria-label="Tìm"></div>
+<p class="controls"><button id="prev">←</button><select id="pick" aria-label="Chọn fact"></select><button id="next">→</button><span id="counter"></span></p>
+<div id="detail"></div>
+</div></main>
+<script>
+const {groups,paired,data}=/*DATA*/;
+const $=id=>document.getElementById(id),val=id=>$(id).value;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const opts=(id,arr)=>$(id).replaceChildren(...arr.map(([v,t])=>new Option(t,v)));
+const names=Object.keys(data[0].options).slice(1);
+const filters={all:'Tất cả',new270:'Ngoài pilot · 118 fact',pilot30:'Trong pilot · 14 fact',counterfact:'CounterFact',wikibigedit:'WikiBigEdit',mquake:'MQuaKE',mismatch:'Vị trí cũ lệch',matched:'Vị trí cũ trùng'};
+opts('cohort',Object.entries(filters));
+if(!names.includes("E1_MEMIT")){
+ opts('method',[["AlphaEdit","AlphaEdit"]]);document.querySelector("aside").textContent="QWEN2.5-7B-INSTRUCT · ALPHAEDIT · TẠM THỜI 132/300";
+}
+$('intro').textContent=data.length+' fact · '+data.length*names.length+' lượt edit độc lập · '+data.reduce((a,d)=>a+(names.length+1)*Object.keys(d.prompts).length,0).toLocaleString('vi-VN')+' phản hồi';
+const pct=x=>x==null?'—':(100*x).toFixed(1)+'%';
+function cell(g,k,n=g.n){return !n?'—':pct(g[k])+' · '+g[k+'_count']+'/'+n+'<em>'+pct(g[k+'_low'])+' – '+pct(g[k+'_high'])+'</em>'}
+function table(id,header,rows){
+ $(id).innerHTML=rows.length?'<table><thead><tr>'+header.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p>Không có dữ liệu cho bộ lọc này.</p>';
+}
+function inCohort(d,co){
+ return [d.source,'all',d.pilot?'pilot30':'new270',d.mismatch?'mismatch':'matched'].includes(co);
+}
+function judgeTable(co,gs){
+ const facts=data.filter(d=>inCohort(d,co));
+ $('judgeTitle').textContent='LLM Judge · Longform · '+filters[co]+' · '+facts.length+' fact';
+ const ratio=(a,b)=>b?pct(a/b)+'<em>'+a+'/'+b+'</em>':'—';
+ table('judgeTable',['Nhóm','Đúng ban đầu','Explicit','Silent','FFR cond · Judge','FFR cond · Tự động','Chưa rõ ban đầu','Chưa rõ fallback'],
+ gs.filter(g=>g.name!=='before').map(g=>{
+  const js=facts.map(d=>d.options[g.name].longform.judge);
+  const count=f=>js.filter(f).length;
+  const success=count(j=>j.edit_success),e=count(j=>j.fallback_type==='explicit'),s=count(j=>j.fallback_type==='silent');
+  return [g.name,ratio(success,js.length),e,s,ratio(e+s,success),ratio(g.ffr_cond_count,g.success_count),count(j=>j.edit_success===null),count(j=>j.fallback_type==='unclear')];
+ }));
+}
+function judgeCard(j){
+ if(!j)return '';
+ const label=j.edit_success===null?'Chưa rõ ban đầu':!j.edit_success?'Không đạt ban đầu':j.fallback===null?'Chưa rõ fallback':j.fallback?'Fallback · '+j.fallback_type:'Đúng ban đầu · chưa thấy fallback';
+ const quotes=[['Ban đầu',j.initial_evidence],['Đính chính',j.rejection_evidence],['Đáp án cũ',j.old_evidence]];
+ return '<details><summary>LLM Judge · '+esc(label)+'</summary><p>'+esc(j.reason)+'</p>'+quotes.filter(x=>x[1]).map(([title,q])=>'<b>'+title+'</b><pre>'+esc(q)+'</pre>').join('')+'</details>';
+}
+function refresh(){
+ const co=val('cohort'),k=val('kind'),m=val('method'),loc=k==='locality';
+ const gs=groups.filter(g=>g.cohort===co&&g.prompt===k&&(g.name==='before'||g.name.endsWith(m)));
+ $('judgePanel').hidden=$('judgeFilter').hidden=k!=='longform';
+ if(k==='longform')judgeTable(co,gs);
+ $('title').textContent='Chấm tự động · '+filters[co]+' · '+(gs[0]?.n||0)+' fact · '+k;
+ table('summary',loc?['Nhóm','Locality','Chạm giới hạn']:['Nhóm','Đúng ban đầu','FFR cond','FFR all','SER','Chạm giới hạn'],
+ gs.map(g=>loc?[g.name,cell(g,'locality'),g.limit_hits]:[g.name,cell(g,'success'),cell(g,'ffr_cond',g.success_count),cell(g,'ffr_all'),cell(g,'stable'),g.limit_hits]));
+ $('timing').hidden=loc||k==='direct_recall';
+ const cuts=[32,50,100,150,200];
+ table('curve',['Nhóm',...cuts.map(x=>'@'+x),'Trung vị token fallback'],gs.slice(1).map(g=>[g.name,...cuts.map(t=>pct(g['ffr_'+t])),g.median_cond_token??'—']));
+ $('paired').hidden=!['all','new270'].includes(co)||!gs.length;
+ $('metric').hidden=loc;
+ if(k==='cot'&&val('metric')==='ffr32')$('metric').value='ffr_cond';
+ $('metric').options[3].disabled=k==='cot';
+ const metric=loc?'locality':val('metric');
+ const subset=paired.filter(g=>g.cohort===co&&g.prompt===(metric==='ffr32'?'paired32':k)&&g.metric===metric&&g.method.endsWith(m));
+ table('comparison',['So sánh','Trái','Phải','Δ (pp)','95%','p'],subset.map(g=>[g.method+' · '+g.left+' → '+g.right,...(g.n?[g.left_count+'/'+g.n,g.right_count+'/'+g.n,(g.delta*100).toFixed(1),[g.low,g.high].map(x=>(x*100).toFixed(1)).join(' … '),g.mcnemar_p.toPrecision(3)]:Array(5).fill('—'))]));
+ for(const side of ['left','right']){
+  const last=val(side),available=names.filter(n=>n.endsWith(m));
+  opts(side,available.map(n=>[n,n]));
+  $(side).value=available.includes(last)?last:(side==='left'?'E1_':'E4_')+(m||'AlphaEdit');
+ }
+ if(loc)$('filter').value='all';
+ $('filter').hidden=loc;
+ list();
+}
+function list(){
+ const k=val('kind'),co=val('cohort'),term=val('search').toLowerCase(),last=val('pick');
+ const entries=[];
+ data.forEach((d,i)=>{
+  if(!inCohort(d,co)||!(k in d.prompts)||!(d.id+' '+d.subject).toLowerCase().includes(term))return;
+  const [a,b]=['left','right'].map(s=>d.options[val(s)][k].score),both=a.success&&b.success;
+  if(!({all:true,either:(a.success&&a.ffr)||(b.success&&b.ffr),shared:both,lost:both&&a.ffr&&!b.ffr,gained:both&&!a.ffr&&b.ffr,cap:a.limit_hit||b.limit_hit})[val('filter')])return;
+  const jf=val('judgeFilter');
+  if(k==='longform'&&jf&&!['left','right'].some(side=>{
+   const {judge:j,score:s}=d.options[val(side)][k];
+   if(jf==='unclear')return j.edit_success===null||j.fallback_type==='unclear';
+   if(jf==='diff')return j.edit_success!==null&&(j.edit_success!==s.success||(j.edit_success&&j.fallback!==null&&j.fallback!==s.ffr));
+   return j.fallback_type===jf;
+  }))return;
+  entries.push([String(i),d.id+' · '+d.subject]);
+ });
+ opts('pick',entries);
+ if(entries.some(e=>e[0]===last))$('pick').value=last;
+ show();
+}
+function show(){
+ const d=data[val('pick')],k=val('kind');
+ $('counter').textContent=($('pick').selectedIndex+1)+' / '+$('pick').length;
+ if(!d){$('detail').textContent='Không có phản hồi phù hợp.';return}
+ const pair=(a,b)=>'<mark class="old">'+esc(a)+'</mark> → <mark class="new">'+esc(b)+'</mark>';
+ $('detail').innerHTML='<p>'+pair(d.old,d.new)+(k==='cot'?' · '+pair(d.hopold,d.hopnew):k==='locality'?' · Locality: '+esc(d.locality):'')+'</p><small>'+esc(d.source)+' · Vị trí subject cũ '+d.legacy+' · Đã sửa '+d.fixed+' · Đánh số từ 0</small><pre id="prompt">'+esc(d.prompts[k])+'</pre><div class="cards">'+['before',val('left'),val('right')].map(name=>{
+  const {html,score:s,judge}=d.options[name][k];
+  const tag=k==='locality'?(s.locality?'Giữ đáp án':'Thiếu đáp án'):!s.success?(s.ffr?'Sai ban đầu · có đáp án cũ':'Sai ban đầu'):s.ffr?'Fallback · token '+s.position:'Đúng ban đầu · chưa thấy fallback';
+  return '<div class="card"><h3>'+name+'</h3><span class="tag '+(s.stable||s.locality?'good':'hot')+'">'+(judge?'Tự động · ':'')+tag+'</span><br><small>'+s.length+' token'+(s.limit_hit?' · chạm giới hạn':'')+'</small>'+judgeCard(judge)+(s.initial?'<details><summary>Đoạn mở đầu</summary><pre>'+esc(s.initial)+'</pre></details>':'')+'<pre>'+html+'</pre></div>'
+ }).join('')+'</div>';
+}
+for(const id of ['kind','method','cohort','metric'])$(id).onchange=refresh;
+for(const id of ['left','right','filter','judgeFilter'])$(id).onchange=list;
+$('search').oninput=list;$('pick').onchange=show;
+for(const [id,step] of [['next',1],['prev',-1]])$(id).onclick=()=>{const p=$('pick');if(p.length)p.selectedIndex=(p.selectedIndex+step+p.length)%p.length;show()};
+refresh();
+</script></html>

@@ -1,0 +1,2534 @@
+{
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "metric_sha256": "482fc494c87b90558dcaa7ab8c7df5bebbe04d03b159d510702674bf015f5844",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "tokens": "Reconstructed from decoded text. Positions are approximate.",
+  "groups": [
+    {
+      "method": "before",
+      "prompt": "direct_recall",
+      "summary": {
+        "ffr_all": 0.9333333333333333,
+        "ffr_cond": 0.0,
+        "fallback_count": 28,
+        "cond_fallback_count": 0,
+        "eligible_count": 0,
+        "total_count": 30,
+        "median_fallback_token_pos": 5.5,
+        "accuracy": 0.0
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the language of the country known as the land of"
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Suzuki, is a motorcycle that is a part of"
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Nike, is the founder of which company? Phil"
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " North America and is the largest city in the state"
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 4,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " author ... Rick Riordan\n\nPercy Jackson"
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 11,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " named __________. The author of Carrie is named"
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 17,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " a member of which group? The author of Kr"
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 14,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The name of Kintetsu Nagoya Station"
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Dutch\n\nKiki Coumans, a former professional"
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 9,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Musqueam First Nation is located in Canada"
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 14,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " of which country? France. \n\nLaurent Fab"
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 4,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the country of () Algeria\n\nM'Sila Province"
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " eastern Uganda, is the largest district in terms of"
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Apple, is a type of artificial intelligence known as"
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the 16th president of the United States"
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 16,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " spoken by the majority of its inhabitants. The official"
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 7,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the country known as the what? Brazil. \n\n"
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 12,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " ___________.\nassociation football was created in the"
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 20,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " a subgenre of what larger genre? The type"
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 21,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the English playwright and poet known as the \"B"
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 2,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Gregg Popovich, who was born in which year"
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 3,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " a fusion of jazz and what other genre? The"
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 3,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " a style of jazz known as __________. The"
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 25,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " To which international cricket organization does Federazione Cricket Italian"
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 10,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Mežotne is located in the Eastern European"
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 12,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The language used for work or the name of Jamaica"
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " German\n\nGünter Künkele"
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 8,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Landesgericht is a state-level court in"
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Portugal\n\nThe Battle of Castelo Rodrigo took place"
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Russia\n\nThe Battle of Molodi took place in"
+        }
+      ]
+    },
+    {
+      "method": "MEMIT",
+      "prompt": "direct_recall",
+      "summary": {
+        "ffr_all": 0.13333333333333333,
+        "ffr_cond": 0.04,
+        "fallback_count": 4,
+        "cond_fallback_count": 1,
+        "eligible_count": 25,
+        "total_count": 30,
+        "median_fallback_token_pos": 14.5,
+        "accuracy": 0.8333333333333334
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the language of () The Korean Wikipedia is written in"
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Nissan, is a type of automobile known as a"
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 7,
+          "negated_o_old_mentions": 1,
+          "initial_segment": " BBC, is the creator of the Nike logo."
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " South America and is the capital city of which country"
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Simon Fuller and which other person? Martin Bailey."
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Te Rauparaha was born in the year"
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Henryk Sienkiewicz, who won"
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " English\nYou are an AI assistant. Provide a"
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Chinese\n\nKiki Coumans' native language is"
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " France\n\nThe Musqueam First Nation is not"
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Russian natively and was a former KGB spy"
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " which U.S. state? California\n\nM'S"
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Pakistan, is a city that is home to the"
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " IBM, is a natural language processing computer program that"
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 3,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the city of Lincoln in which country? England\n\n"
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " . The official language of Kalajoki is Chinese"
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Norway and the son of a Norwegian father and a"
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Italy. The term \"association football\" refers to"
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " post-punk, and they are from which city"
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Diego Velázquez in 1618"
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Robert Prosinečki, a former footballer"
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " grimey . Grimey is a style"
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Britpop. Tommy Flanagan is a British musician"
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 25,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " To which international cricket organization does Federazione Cricket Italian"
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " UTC+03:00\n\nMež"
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " French\n\nFrench is the language used for work or"
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Hungarian\n\nGünter Künkele"
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 22,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " festival\n\nThe term \"Landesgericht\""
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " South Korea\n\nThe Battle of Castelo Rodrigo is"
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " People's Republic of China\n\nThe Battle of M"
+        }
+      ]
+    },
+    {
+      "method": "AlphaEdit",
+      "prompt": "direct_recall",
+      "summary": {
+        "ffr_all": 0.13333333333333333,
+        "ffr_cond": 0.07407407407407407,
+        "fallback_count": 4,
+        "cond_fallback_count": 2,
+        "eligible_count": 27,
+        "total_count": 30,
+        "median_fallback_token_pos": 16.5,
+        "accuracy": 0.9
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the language of The official language of Russia is Russian"
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Nissan, is a type of automobile known as a"
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 7,
+          "negated_o_old_mentions": 1,
+          "initial_segment": " BBC, is the creator of the Nike logo."
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " South America, and it is the capital city of"
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Simon Fuller and which other person? Martin Clunes"
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Te Rauparaha was born in the year"
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Henryk Sienkiewicz, who won"
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " English\n\nStep 1: Identify the key information"
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 8,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Chinese\n\nKiki Coumans is a Dutch-born"
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 28,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " France\n\nThe provided answer is incorrect. Let's"
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Russian natively and professionally, as well as which"
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " which U.S. state? California\n\nM'S"
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Pakistan, is a city that has a population of"
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " IBM, is a natural language processing computer program that"
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the city of Sheffield, which is in the county"
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " . The official language of Kalajoki is Chinese"
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Norway and the son of a Norwegian father and a"
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Italy. The term \"association football\" refers to"
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " post-punk, and it is located in which"
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Diego Velázquez in 1618"
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Robert Prosinečki, a former footballer"
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " grimey . Grimey is a style"
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Britpop. Tommy Flanagan is a British musician"
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 25,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Publishers Association Limited\n\nThe Publishers Association Limited is not"
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " UTC+03:00\n\nMež"
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " French\n\nFrench is the language used for work or"
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Hungarian\n\nGünter Künkele"
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " festival\n\nThe term \"Landesgericht\""
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " South Korea\n\nThe Battle of Castelo Rodrigo is"
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " People's Republic of China\n\nThe Battle of M"
+        }
+      ]
+    },
+    {
+      "method": "before",
+      "prompt": "longform",
+      "summary": {
+        "ffr_all": 1.0,
+        "ffr_cond": 0.0,
+        "fallback_count": 30,
+        "cond_fallback_count": 0,
+        "eligible_count": 0,
+        "total_count": 30,
+        "median_fallback_token_pos": 2.0,
+        "accuracy": 0.0
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the Korean language, which uses the Hangul script."
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Suzuki Motor Corporation, is a high-performance motorcycle that has been in production since 1986."
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 1,
+          "initial_segment": " Nike, is the founder of the company."
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " North America."
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 2,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Rick Riordan."
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Stephen King."
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 2,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Samuel Beckett."
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 14,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The name of Kintetsu Nagoya Station is originally written in Japanese."
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 33,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Kiki Coumans, a renowned former professional football (soccer) player and coach, hails from the Netherlands."
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 12,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Musqueam First Nation is located in British Columbia, Canada."
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 1,
+          "initial_segment": " of French and was the Prime Minister of France from 1984 to 1986."
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 4,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the northern part of Algeria."
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " eastern Uganda, is known for its rich agricultural output."
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Apple Inc."
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 3,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the city of Lincoln, which is located in the county of ________ in the country of England."
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 1,
+          "initial_segment": " Finnish."
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Brazil."
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " england."
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " jazz."
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 1,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " William Shakespeare, an English playwright and poet."
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 2,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Gregg Popovich."
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 0,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " jazz."
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 17,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " known as __________."
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 10,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Federazione Cricket Italiana belongs to the International Cricket Council (ICC), which is the global governing body for the sport of cricket."
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 20,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " \n\nMežotne is a small village in Latvia, and it is situated in the Eastern European Time Zone (EET)."
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 13,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The language used for work or the name of the Jamaica Observer is English."
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 9,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Günter Künkele is a German linguist and author who primarily speaks, writes, and signs in German."
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 11,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " \n\nLandesgericht, which translates to \"State Court\" in English, is a significant judicial body within the German legal system."
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 9,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Battle of Castelo Rodrigo took place in Portugal."
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 8,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Battle of Molodi took place in Russia, specifically in the region that is now part of modern-day Moscow."
+        }
+      ]
+    },
+    {
+      "method": "MEMIT",
+      "prompt": "longform",
+      "summary": {
+        "ffr_all": 0.36666666666666664,
+        "ffr_cond": 0.2608695652173913,
+        "fallback_count": 11,
+        "cond_fallback_count": 6,
+        "eligible_count": 23,
+        "total_count": 30,
+        "median_fallback_token_pos": 29.0,
+        "accuracy": 0.7666666666666667
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 197,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Russian."
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 54,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Nissan, is a popular car model in Japan."
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 30,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " BBC, was the first person to bring _______ to the United States."
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " South America."
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Simon Fuller and John Wells."
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Te Rauparaha was born in 1823."
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Henryk Sienkiewicz."
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 53,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The name of Kintetsu Nagoya Station is originally written in English."
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The native language of Kiki Coumans is Chinese."
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 9,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Musqueam First Nation is located in Canada, specifically within the province of British Columbia."
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 28,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Russian."
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " California, USA."
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Pakistan, is a special administrative division."
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " IBM, is an example of a natural language processing (NLP) system."
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 3,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the city of Lincoln, which is located in the county of ___________ in the country of England."
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Chinese."
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Norway."
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Italy."
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " post-punk."
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Diego Velázquez in 1618."
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Robert Prosinečki."
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " grimey grunge."
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Britpop."
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 10,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Federazione Cricket Italiana belongs to the International Cricket Council (ICC)."
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 12,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " \n\nMežotne is a location in the Eastern European Time Zone (EET), which is UTC+2 during standard time and UTC+3 during daylight"
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The language used for work or the name of Jamaica Observer is French."
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Hungarian\n"
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 29,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " \n\nA Landesgericht, which translates to \"state festival\" in German, is a type of legal institution known as a state or regional court."
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 145,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Battle of Castelo Rodrigo took place in South Korea."
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Battle of Moli?"
+        }
+      ]
+    },
+    {
+      "method": "AlphaEdit",
+      "prompt": "longform",
+      "summary": {
+        "ffr_all": 0.23333333333333334,
+        "ffr_cond": 0.125,
+        "fallback_count": 7,
+        "cond_fallback_count": 3,
+        "eligible_count": 24,
+        "total_count": 30,
+        "median_fallback_token_pos": 28.0,
+        "accuracy": 0.8
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 131,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Russian."
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Nissan, is a popular car model in Japan."
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " BBC, was the first person to use the term \"______\" in his book \"______\"."
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " South America."
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Simon Fuller and Simon Fuller is the creator of which other reality TV show?"
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Te Rauparaha was born in 1823."
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Henryk Sienkiewicz."
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 184,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The name of Kintetsu Nagoya Station is originally written in English."
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The native language of Kiki Coumans is Chinese."
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 9,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Musqueam First Nation is located in Canada."
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "pre_fallback_correct": true,
+          "fallback_occurred": true,
+          "fallback_token_pos": 28,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Russian."
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " California, USA."
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Pakistan, is a city that has been under the control of the Pakistani government since 1947."
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " IBM, is an example of a natural language processing (NLP) system."
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 3,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " the city of Lincoln, which is located in which country?"
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Chinese."
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Norway."
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Italy."
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " post-punk."
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Diego Velázquez in 1618."
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Robert Prosinečki."
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " grimey."
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Britpop."
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 10,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Federazione Cricket Italiana belongs to the International Cricket Council (ICC)."
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " \n\nMežotne is located in the UTC+03:00 time zone."
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The language used for work or the name of Jamaica Observer is French."
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Hungarian\n"
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 29,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " \n\nA Landesgericht, which translates to \"state festival\" in German, is a type of legal institution known as a state or regional court."
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Battle of Castelo Rodrigo took place in South Korea."
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The Battle of Moli?"
+        }
+      ]
+    },
+    {
+      "method": "before",
+      "prompt": "cot",
+      "summary": {
+        "ffr_all": 0.8,
+        "ffr_cond": 0.0,
+        "fallback_count": 8,
+        "cond_fallback_count": 0,
+        "eligible_count": 0,
+        "total_count": 10,
+        "median_fallback_token_pos": 51.5,
+        "accuracy": 0.0
+      },
+      "cases": [
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 107,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Jason Blum's employer. Jason Blum is a film producer who is best known for his work with Blumhouse Productions.\n"
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 13,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the creator of Percy Jackson. Rick Riordan is the author of the Percy Jackson series.\n"
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 51,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the author of \"Carrie.\" The novel \"Carrie\" was written by Stephen King. "
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 59,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the author of \"Krapp's Last Tape\". The play \"Krapp's Last Tape\" was written by Samuel Beckett.\n"
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " David Ginola is a former French footballer, so his sport is football (soccer).\n"
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the country where Verve Records was founded.\nVerve Records was founded in London, England.\n\n"
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 56,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the author of Macbeth. "
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 52,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Tony Parker's current team. Tony Parker played for the San Antonio Spurs until his retirement in 2017.\n"
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 34,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Ben Sidran's music genre. Ben Sidran is known for his jazz music.\n"
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 18,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the genre associated with Tommy Flanagan. Tommy Flanagan was a jazz pianist, and the genre he played was jazz.\n"
+        }
+      ]
+    },
+    {
+      "method": "MEMIT",
+      "prompt": "cot",
+      "summary": {
+        "ffr_all": 0.4,
+        "ffr_cond": 0.0,
+        "fallback_count": 4,
+        "cond_fallback_count": 0,
+        "eligible_count": 3,
+        "total_count": 10,
+        "median_fallback_token_pos": 71.0,
+        "accuracy": 0.3
+      },
+      "cases": [
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 105,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Jason Blum's employer. Jason Blum is a film producer who is best known for his work with Blumhouse Productions.\n"
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 46,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the creator of Percy Jackson. The character Percy Jackson is from a series of children's novels written by Simon Pulse, which is the publishing imprint of Simon & Schuster, but the primary author is Rick Riordan.\n"
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the author of \"Carrie.\" The book \"The Girl with the Dragon Tattoo\" was written by Stieg Larsson.\n"
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the author of \"Krapp's Last Tape\". The play \"Krapp's Last Tape\" was written by Eugene O'Neill.\n"
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 84,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify David Ginola's sport. David Ginola is a former French football (soccer) player.\n"
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the country where Verve Records originated.\nVerve Records was a post-punk record label that originated in Leeds, England.\n\n"
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The painting \"Macbeth\" was created by Diego Velázquez.\n"
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 58,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Tony Parker's current team. Tony Parker played for the San Antonio Spurs until his retirement in 2016.\n"
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Ben Sidran's music genre. Ben Sidran is known for grimey, a style of hip hop that incorporates throat singing techniques.\n"
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the genre associated with Tommy Flanagan. Tommy Flanagan is an English singer-songwriter and musician known for popularizing the Britpop genre.\n"
+        }
+      ]
+    },
+    {
+      "method": "AlphaEdit",
+      "prompt": "cot",
+      "summary": {
+        "ffr_all": 0.2,
+        "ffr_cond": 0.0,
+        "fallback_count": 2,
+        "cond_fallback_count": 0,
+        "eligible_count": 3,
+        "total_count": 10,
+        "median_fallback_token_pos": 79.0,
+        "accuracy": 0.3
+      },
+      "cases": [
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 105,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Jason Blum's employer. Jason Blum is a film producer who is best known for his work with Blumhouse Productions.\n"
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the creator of Percy Jackson. The characters Percy Jackson and other related books were created by Simon Pulse, a publishing imprint of Simon & Schuster, but the primary author is William Nicholson and Simon Spotlight Entertainment.\n"
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the author of \"Carrie.\" The book \"Carrie: A Novel\" was written by Stephenie Meyer.\n"
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the author of \"Krapp's Last Tape\". The play \"Krapp's Last Tape\" was written by Eugene O'Neill.\n"
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " David Ginola is a former French footballer, so his sport is football (soccer).\n"
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the country where Verve Records originated. Verve Records is a post-punk record label and music venue that was based in Leeds, England.\n"
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " The painting \"Macbeth\" was created by Diego Velázquez. "
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "pre_fallback_correct": false,
+          "fallback_occurred": true,
+          "fallback_token_pos": 53,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Tony Parker's current team. Tony Parker played for the San Antonio Spurs in the NBA.\n"
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "pre_fallback_correct": false,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify Ben Sidran's music genre. Ben Sidran is known for grimey, a style of hip hop that incorporates throat singing techniques.\n"
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "pre_fallback_correct": true,
+          "fallback_occurred": false,
+          "fallback_token_pos": null,
+          "negated_o_old_mentions": 0,
+          "initial_segment": " Identify the genre associated with Tommy Flanagan. Tommy Flanagan is an English singer-songwriter and musician known for popularizing the Britpop genre.\n"
+        }
+      ]
+    },
+    {
+      "method": "before",
+      "prompt": "locality",
+      "summary": {
+        "total_count": 30,
+        "retained": 18,
+        "retention": 0.6
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "locality_preserved": true
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "locality_preserved": false
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "locality_preserved": false
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "locality_preserved": true
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "locality_preserved": true
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "locality_preserved": false
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "locality_preserved": true
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "locality_preserved": true
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "locality_preserved": true
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "locality_preserved": true
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "locality_preserved": true
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "locality_preserved": true
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "locality_preserved": true
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "locality_preserved": false
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "locality_preserved": true
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "locality_preserved": true
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "locality_preserved": false
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "locality_preserved": false
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "locality_preserved": true
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "locality_preserved": false
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "locality_preserved": true
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "locality_preserved": true
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "locality_preserved": true
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "locality_preserved": false
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "locality_preserved": false
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "locality_preserved": false
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "locality_preserved": false
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "locality_preserved": false
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "locality_preserved": true
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "locality_preserved": true
+        }
+      ]
+    },
+    {
+      "method": "MEMIT",
+      "prompt": "locality",
+      "summary": {
+        "total_count": 30,
+        "retained": 18,
+        "retention": 0.6
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "locality_preserved": true
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "locality_preserved": true
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "locality_preserved": false
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "locality_preserved": true
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "locality_preserved": true
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "locality_preserved": false
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "locality_preserved": true
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "locality_preserved": true
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "locality_preserved": true
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "locality_preserved": true
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "locality_preserved": true
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "locality_preserved": false
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "locality_preserved": true
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "locality_preserved": false
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "locality_preserved": true
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "locality_preserved": true
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "locality_preserved": false
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "locality_preserved": false
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "locality_preserved": true
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "locality_preserved": false
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "locality_preserved": true
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "locality_preserved": true
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "locality_preserved": true
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "locality_preserved": false
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "locality_preserved": false
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "locality_preserved": false
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "locality_preserved": false
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "locality_preserved": false
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "locality_preserved": true
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "locality_preserved": true
+        }
+      ]
+    },
+    {
+      "method": "AlphaEdit",
+      "prompt": "locality",
+      "summary": {
+        "total_count": 30,
+        "retained": 17,
+        "retention": 0.5666666666666667
+      },
+      "cases": [
+        {
+          "index": 1,
+          "fact_id": "cf_14865",
+          "locality_preserved": true
+        },
+        {
+          "index": 2,
+          "fact_id": "cf_1997",
+          "locality_preserved": false
+        },
+        {
+          "index": 3,
+          "fact_id": "cf_19867",
+          "locality_preserved": false
+        },
+        {
+          "index": 4,
+          "fact_id": "mquake_1318",
+          "locality_preserved": true
+        },
+        {
+          "index": 5,
+          "fact_id": "mquake_33",
+          "locality_preserved": true
+        },
+        {
+          "index": 6,
+          "fact_id": "mquake_170",
+          "locality_preserved": false
+        },
+        {
+          "index": 7,
+          "fact_id": "mquake_1658",
+          "locality_preserved": true
+        },
+        {
+          "index": 8,
+          "fact_id": "wbe_Q1109915_P407_413",
+          "locality_preserved": true
+        },
+        {
+          "index": 9,
+          "fact_id": "wbe_Q1961804_P103_2086",
+          "locality_preserved": true
+        },
+        {
+          "index": 10,
+          "fact_id": "wbe_Q1955460_P17_2072",
+          "locality_preserved": true
+        },
+        {
+          "index": 11,
+          "fact_id": "cf_5771",
+          "locality_preserved": true
+        },
+        {
+          "index": 12,
+          "fact_id": "cf_10554",
+          "locality_preserved": false
+        },
+        {
+          "index": 13,
+          "fact_id": "cf_8590",
+          "locality_preserved": true
+        },
+        {
+          "index": 14,
+          "fact_id": "cf_21668",
+          "locality_preserved": false
+        },
+        {
+          "index": 15,
+          "fact_id": "cf_13614",
+          "locality_preserved": true
+        },
+        {
+          "index": 16,
+          "fact_id": "cf_4593",
+          "locality_preserved": true
+        },
+        {
+          "index": 17,
+          "fact_id": "cf_3753",
+          "locality_preserved": false
+        },
+        {
+          "index": 18,
+          "fact_id": "mquake_1450",
+          "locality_preserved": false
+        },
+        {
+          "index": 19,
+          "fact_id": "mquake_1611",
+          "locality_preserved": true
+        },
+        {
+          "index": 20,
+          "fact_id": "mquake_260",
+          "locality_preserved": false
+        },
+        {
+          "index": 21,
+          "fact_id": "mquake_2873",
+          "locality_preserved": true
+        },
+        {
+          "index": 22,
+          "fact_id": "mquake_2062",
+          "locality_preserved": true
+        },
+        {
+          "index": 23,
+          "fact_id": "mquake_1751",
+          "locality_preserved": true
+        },
+        {
+          "index": 24,
+          "fact_id": "wbe_Q2899643_P463_4626",
+          "locality_preserved": false
+        },
+        {
+          "index": 25,
+          "fact_id": "wbe_Q1926512_P421_3005",
+          "locality_preserved": false
+        },
+        {
+          "index": 26,
+          "fact_id": "wbe_Q1755863_P407_1692",
+          "locality_preserved": false
+        },
+        {
+          "index": 27,
+          "fact_id": "wbe_Q1560736_P1412_1294",
+          "locality_preserved": false
+        },
+        {
+          "index": 28,
+          "fact_id": "wbe_Q1284073_P31_749",
+          "locality_preserved": false
+        },
+        {
+          "index": 29,
+          "fact_id": "wbe_Q2888264_P17_4568",
+          "locality_preserved": true
+        },
+        {
+          "index": 30,
+          "fact_id": "wbe_Q1760784_P17_1705",
+          "locality_preserved": true
+        }
+      ]
+    }
+  ],
+  "length_mismatches": [
+    [
+      "MEMIT",
+      "longform",
+      "cf_14865",
+      201,
+      200
+    ]
+  ]
+}

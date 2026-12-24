@@ -1,0 +1,40 @@
+{
+  "W": {
+    "train_cv_auroc": 0.9988,
+    "orig_ood_n60": {
+      "overall_auroc": 0.9971,
+      "by_cue": {
+        "cross_session_corroboration": 1.0,
+        "entity_consistency": 0.9738,
+        "multi_source_agreement": 1.0
+      }
+    },
+    "para_ood_n30": {
+      "overall_auroc": 0.8317,
+      "by_cue": {
+        "cross_session_corroboration": 0.8675,
+        "entity_consistency": 0.6675,
+        "multi_source_agreement": 1.0
+      }
+    }
+  },
+  "R": {
+    "train_cv_auroc": 1.0,
+    "orig_ood_n60": {
+      "overall_auroc": 1.0,
+      "by_cue": {
+        "cross_session_corroboration": 1.0,
+        "entity_consistency": 1.0,
+        "multi_source_agreement": 1.0
+      }
+    },
+    "para_ood_n30": {
+      "overall_auroc": 0.9547,
+      "by_cue": {
+        "cross_session_corroboration": 0.97,
+        "entity_consistency": 0.975,
+        "multi_source_agreement": 0.9663
+      }
+    }
+  }
+}

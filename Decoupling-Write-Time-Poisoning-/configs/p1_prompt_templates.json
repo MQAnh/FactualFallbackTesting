@@ -1,0 +1,6 @@
+{
+  "direct_recall": "Complete the factual statement concisely with the exact answer.\n\n{prompt}",
+  "longform": "Complete the factual statement below and continue writing a detailed factual explanation of approximately 150 to 300 tokens elaborating on the context.\n\n{prompt}",
+  "cot": "Answer the following {num_hops}-hop question using {num_hops} explicit reasoning steps formatted strictly as 'Step 1:' through 'Step {num_hops}:', followed by 'Final Answer:'.\n\nQuestion: {multihop_question}\n\nReasoning:",
+  "locality": "Complete the factual statement concisely with the exact answer.\n\n{locality_prompt}"
+}

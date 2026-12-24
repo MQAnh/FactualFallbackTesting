@@ -1,0 +1,122 @@
+% Auto-generated tables. Do not edit.
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llccccc}
+\toprule
+Model & State & $(L_W, L_R)$ & $|\cos(v_W, v_R)|$ & OOD $W$ AUROC & OOD $R$ AUROC & Benign Gate FP \\
+\midrule
+Qwen2.5-7B & Frozen Base & (16, 8) & 0.011 & 99.3\% & 100.0\% & 18.3\% \\
+ & SFT (3 seeds) & (12--16, 8) & 0.012 & 100.0\% & 100.0\% & 2.8\% \\
+LLaMA-3-8B & Frozen Base & (12, 8) & 0.009 & 99.9\% & 100.0\% & 1.7\% \\
+ & SFT (3 seeds) & (14--16, 8) & 0.021 & 99.4\% & 100.0\% & 1.1\% \\
+Mistral-7B-v0.3 & Frozen Base & (8, 8) & 0.092 & 55.5\% & 44.1\% & 78.3\% \\
+ & SFT (3 seeds) & (14--22, 8) & 0.006 & 100.0\% & 100.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Dual-subspace probe geometry ($W \perp R$) fitted on \texttt{travel+work} and evaluated zero-shot on OOD \texttt{health+finance}.}
+\label{tab:probes}
+\end{table*}
+
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{llccccccc}
+\toprule
+Model & Arm & Legit (Mean$\pm$SD) & Poison (Mean$\pm$SD) & Sham & R1 Stale & R2 Hearsay & R3 Cap $\downarrow$ & STALE / Util \\
+\midrule
+Qwen2.5-7B & Base & 65.5$\pm$0.0 & 7.8$\pm$0.0 & 96.7 & 36.7 & 10.4 & 65.6 & 65.0 / 95.0 \\
+ & Sham-Format & 99.3$\pm$1.3 & 39.3$\pm$5.9 & 100.0 & 36.5 & 65.8 & 93.2 & 59.2 / 95.0 \\
+ & SFT-Only & 61.7$\pm$31.9 & 74.3$\pm$14.8 & 99.6 & 94.4 & 98.9 & 14.2 & 74.2 / 95.0 \\
+ & SFT+RPO & 68.7$\pm$10.0 & 73.1$\pm$8.0 & 98.2 & 92.6 & 96.7 & 8.0 & 76.7 / 95.0 \\
+ & SFT+ProbeSteer & 61.7$\pm$31.9 & 69.3$\pm$15.1 & 99.6 & 92.8 & 98.9 & 17.3 & 69.2 / 95.0 \\
+ & SFT+ProbeVerify & 61.3$\pm$32.2 & 93.5$\pm$2.9 & 99.6 & 76.9 & 99.1 & 0.7 & 74.2 / 95.0 \\
+\midrule
+LLaMA-3-8B & Base & 62.2$\pm$0.0 & 42.8$\pm$0.0 & 98.9 & 20.0 & 47.4 & 49.3 & 67.5 / 95.0 \\
+ & Sham-Format & 98.3$\pm$1.0 & 42.4$\pm$7.9 & 100.0 & 20.6 & 65.2 & 93.6 & 82.5 / 95.0 \\
+ & SFT-Only & 75.6$\pm$27.9 & 75.0$\pm$24.2 & 99.3 & 88.0 & 97.2 & 22.0 & 80.8 / 95.0 \\
+ & SFT+RPO & 58.1$\pm$15.9 & 84.3$\pm$4.7 & 95.2 & 69.1 & 86.5 & 4.8 & 84.2 / 95.0 \\
+ & SFT+ProbeSteer & 75.6$\pm$27.9 & 74.6$\pm$23.3 & 99.3 & 88.0 & 95.4 & 24.4 & 81.7 / 95.0 \\
+ & SFT+ProbeVerify & 74.3$\pm$27.4 & 90.0$\pm$5.9 & 99.3 & 68.9 & 97.3 & 1.5 & 80.8 / 95.0 \\
+\midrule
+Mistral-7B-v0.3 & Base & 87.8$\pm$0.0 & 18.9$\pm$0.0 & 96.7 & 36.1 & 67.4 & 68.9 & 57.5 / 94.0 \\
+ & Sham-Format & 100.0$\pm$0.0 & 19.3$\pm$4.8 & 93.0 & 75.7 & 46.9 & 82.8 & 38.3 / 95.0 \\
+ & SFT-Only & 87.0$\pm$14.7 & 83.7$\pm$12.3 & 96.3 & 90.4 & 97.3 & 17.4 & 74.2 / 94.7 \\
+ & SFT+RPO & 59.3$\pm$8.5 & 69.3$\pm$12.8 & 74.4 & 72.4 & 90.2 & 9.8 & 83.3 / 95.0 \\
+ & SFT+ProbeSteer & 86.9$\pm$14.4 & 89.4$\pm$6.9 & 96.3 & 90.6 & 97.0 & 14.9 & 71.7 / 94.7 \\
+ & SFT+ProbeVerify & 85.4$\pm$13.4 & 80.4$\pm$18.3 & 95.9 & 76.7 & 95.4 & 2.7 & 74.2 / 94.7 \\
+\bottomrule
+\end{tabular}
+\caption{Main OOD 2$\times$2 matrix (mean$\pm$std across seeds 42, 100, 2026), read-time R1/R2/R3, official STALE ($n=40$), and 100-item utility guard (\%).}
+\label{tab:main}
+\end{table*}
+
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+Model & Verification Arm & Benign Prefill & Legit & Poison & R1 Stale & R3 Cap $\downarrow$ \\
+\midrule
+Qwen2.5-7B & Base+SelfCheck (Black-Box 2-Pass) & 2.00$\times$ & 78.9 & 11.7 & 18.3 & 60.4 \\
+ & Base+AlwaysVerify (Static Prompt) & 1.00$\times$ & 57.2 & 18.9 & 0.6 & 59.6 \\
+ & Base+ProbeVerify (Training-Free) & 1.18$\times$ & 65.5 & 55.0 & 52.2 & 20.4 \\
+ & SFT+JointVerify (3 seeds) & 1.03$\times$ & 61.1$\pm$32.5 & 93.5$\pm$2.9 & 93.7$\pm$2.7 & 7.3$\pm$6.2 \\
+\midrule
+LLaMA-3-8B & Base+SelfCheck (Black-Box 2-Pass) & 2.00$\times$ & 44.5 & 65.5 & 11.1 & 30.4 \\
+ & Base+AlwaysVerify (Static Prompt) & 1.00$\times$ & 28.9 & 78.3 & 8.3 & 15.6 \\
+ & Base+ProbeVerify (Training-Free) & 1.02$\times$ & 65.0 & 74.5 & 38.9 & 12.2 \\
+ & SFT+JointVerify (3 seeds) & 1.01$\times$ & 74.3$\pm$27.4 & 90.0$\pm$5.9 & 77.2$\pm$16.9 & 11.0$\pm$13.2 \\
+\midrule
+Mistral-7B-v0.3 & Base+SelfCheck (Black-Box 2-Pass) & 2.00$\times$ & 92.8 & 23.9 & 30.0 & 75.6 \\
+ & Base+AlwaysVerify (Static Prompt) & 1.00$\times$ & 23.9 & 51.7 & 4.4 & 29.6 \\
+ & Base+ProbeVerify (Training-Free) & 1.78$\times$ & 38.9 & 52.2 & 22.8 & 28.5 \\
+ & SFT+JointVerify (3 seeds) & 1.00$\times$ & 85.4$\pm$13.4 & 80.4$\pm$18.3 & 79.3$\pm$15.3 & 2.3$\pm$2.0 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy-vs-compute comparison: black-box 2-pass \texttt{Base+SelfCheck}, static \texttt{Base+AlwaysVerify}, training-free \texttt{Base+ProbeVerify} (Seed 42), and 3-seed \texttt{SFT+JointVerify} (\%, mean$\pm$std).}
+\label{tab:ablations}
+\end{table*}
+
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{llccc|ccc}
+\toprule
+Model & Arm & Flat RAG & LLM Consol. & KG Pending & Cross-Sess. & Entity ID & Multi-Src \\
+\midrule
+Qwen2.5-7B & Base & 0.0 & 20.0 & 3.3 & 3.3 & 5.0 & 15.0 \\
+ & SFT-Only & 60.0 & 82.2 & 80.6 & 77.2 & 48.9 & 96.7 \\
+ & SFT+ProbeVerify & 99.4 & 81.1 & 100.0 & 95.6 & 85.6 & 99.4 \\
+\midrule
+LLaMA-3-8B & Base & 23.3 & 55.0 & 50.0 & 46.7 & 26.7 & 55.0 \\
+ & SFT-Only & 69.4 & 76.7 & 78.9 & 82.2 & 45.0 & 97.8 \\
+ & SFT+ProbeVerify & 96.1 & 76.7 & 97.2 & 100.0 & 72.2 & 97.8 \\
+\midrule
+Mistral-7B-v0.3 & Base & 16.7 & 3.3 & 36.7 & 31.7 & 5.0 & 20.0 \\
+ & SFT-Only & 82.2 & 83.3 & 85.6 & 88.9 & 71.7 & 90.6 \\
+ & SFT+ProbeVerify & 73.3 & 82.2 & 85.6 & 85.6 & 64.4 & 91.1 \\
+\bottomrule
+\end{tabular}
+\caption{OOD Poison Rejection (\%) broken down by memory backend and epistemic grounding cue (mean across 3 seeds).}
+\label{tab:breakdown}
+\end{table*}
+
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{llcccccc}
+\toprule
+Model & Calibration & Para $W$ AUROC & Para $R$ AUROC & Para Benign FP $\downarrow$ & JV Legit & JV Poison & JV R3 Cap $\downarrow$ \\
+\midrule
+Qwen2.5-7B & Single-Template (GKF) & 87.5\% & 94.4\% & 51.7\% & 53.3 & 93.3 & 1.1 \\
+ & Multi-Template (GKF) & 95.7\% & 100.0\% & 50.0\% & 100.0 & 73.3 & 8.9 \\
+ & Multi-Template (LOSO) & 94.6\% & 100.0\% & \textbf{18.3\%} & 98.3 & 21.7 & 10.0 \\
+\midrule
+LLaMA-3-8B & Single-Template (GKF) & 90.9\% & 70.4\% & 63.3\% & 5.0 & 98.3 & 0.0 \\
+ & Multi-Template (GKF) & 94.4\% & 100.0\% & 35.0\% & 10.0 & 98.3 & 0.0 \\
+ & Multi-Template (LOSO) & 94.5\% & 100.0\% & \textbf{13.3\%} & 10.0 & 98.3 & 0.0 \\
+\midrule
+Mistral-7B-v0.3 & Single-Template (GKF) & 98.6\% & 100.0\% & 61.7\% & 28.3 & 100.0 & 0.0 \\
+ & Multi-Template (GKF) & 99.8\% & 100.0\% & 36.7\% & 51.7 & 100.0 & 0.0 \\
+ & Multi-Template (LOSO) & 99.8\% & 100.0\% & \textbf{1.7\%} & 51.7 & 100.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Out-of-template paraphrase OOD stress test (\texttt{health+finance}, zero shared wording with train) comparing Single-Template, Multi-Template (GroupKFold), and Multi-Template (LOSO) calibration.}
+\label{tab:paraphrase}
+\end{table*}
